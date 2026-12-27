@@ -1,8 +1,19 @@
-<h1 align="center">Мимо</h1>
-<p align="center">Пропуск рекламы на Rutube и VK Видео</p>
+![Мимо для Firefox на ПК и Android](mimo.png)
 
 <p align="center">
-  <a href="https://github.com/vincere-mori/mimo/releases/latest/download/mimo-firefox.zip"><strong>Скачать для Firefox</strong></a>
+  <a href="https://github.com/vincere-mori/mimo/releases/latest/download/mimo-firefox.zip"><strong>Скачать для Firefox на ПК</strong></a>
   &nbsp; / &nbsp;
-  <a href="https://github.com/vincere-mori/mimo/releases/latest/download/mimo-chromium.zip"><strong>Скачать для Chrome, Edge и Яндекс Браузера</strong></a>
+  <a href="https://github.com/vincere-mori/mimo/issues/new">Сообщить о проблеме</a>
 </p>
+
+На Rutube и VK Видео Мимо пропускает рекламные ролики и скрывает баннеры. Если автор указал время интеграции в описании, расширение перемотает её до следующей главы. Пропущенный фрагмент можно вернуть одним нажатием.
+
+Если таймкодов нет, укажи начало и конец вручную. Мимо запомнит их в этом браузере и пропустит при следующем просмотре.
+
+### Установка
+
+**Firefox на ПК.** Открой `about:debugging#/runtime/this-firefox`, нажми "Загрузить временное дополнение" и выбери скачанный ZIP целиком. Обнови вкладку с видео. После перезапуска браузера архив нужно загрузить снова.
+
+**Firefox на Android.** Мобильная версия проверена на эмуляторе Android 15. Для обычной установки нужна подписанная версия из каталога Mozilla. Ссылки на неё пока нет.
+
+Расширение работает на сайтах Rutube и VK Видео в Firefox. В отдельных приложениях этих сервисов оно не действует.
