@@ -1,0 +1,32 @@
+name: Publish Safari script
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/safari.yml]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: github-pages
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: https://vincere-mori.github.io/mimo/mimo.user.js
+    steps:
+      - name: Download and verify the release file
+        run: |
+          mkdir site
+          curl -fsSL --retry 3 -o site/mimo.user.js https://github.com/vincere-mori/mimo/releases/download/v1.3.0/mimo.user.js
+          echo "5e7f325c92d9b843fd0ffd7a9d38aca956358a01839be08e2158584ba0efb342  site/mimo.user.js" | sha256sum -c -
+          echo '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=https://github.com/vincere-mori/mimo#iphone"><a href="https://github.com/vincere-mori/mimo#iphone">Мимо для iPhone</a>' > site/index.html
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
