@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f3ed">
+<title>Мимо для Android</title>
+<style>
+  * {box-sizing:border-box}
+  body {margin:0;background:#f6f3ed;color:#213550;font:17px/1.45 system-ui,sans-serif}
+  main {max-width:500px;margin:auto;padding:clamp(28px,7vh,76px) 24px 40px}
+  header {display:flex;gap:12px;align-items:center;font-size:23px;font-weight:700}
+  svg {width:39px}
+  h1 {font-size:clamp(30px,8vw,38px);letter-spacing:-1px;line-height:1.12;margin:32px 0 14px}
+  p {margin:10px 0 18px}
+  a {color:#285681;text-underline-offset:3px}
+  .action {display:block;background:#315883;color:white;text-align:center;text-decoration:none;padding:14px 8px;border-radius:12px;font-weight:600}
+  .action:active {background:#203f62}
+  section {border-top:1px solid #cdd1d4;padding:20px 0}
+  section:last-of-type {padding-bottom:8px}
+  h2 {font-size:19px;line-height:1.25;margin:0}
+  footer {margin-top:25px;font-size:15px;color:#4f6177}
+  .track {height:6px;background:linear-gradient(to right,#39628a 38%,transparent 38% 60%,#c6ced8 60%);margin:27px 0 24px;border-radius:5px}
+  .track:after {content:"";display:block;position:relative;top:-3px;margin-left:39%;width:20%;height:12px;background:repeating-linear-gradient(120deg,#b86136 0 4px,transparent 4px 8px)}
+</style>
+<main>
+  <header><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#355b86"/><path fill="white" d="M6 11h8l8 9-8 9H6l8-9zM18 11h8l8 9-8 9h-8l8-9z"/></svg>Мимо</header>
+  <h1>Firefox на Android</h1>
+  <p>Пропуск рекламы в роликах на Rutube и VK Видео</p>
+  <div class="track"></div>
+  <section id="launch" hidden>
+    <h2>Открой эту страницу в Firefox</h2>
+    <p>В Chrome на Android расширения не работают. Если Firefox ещё нет, <a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox">скачай его из Google Play</a>.</p>
+    <a class="action" href="intent://vincere-mori.github.io/mimo/android/#Intent;scheme=https;package=org.mozilla.firefox;end">Открыть в Firefox</a>
+  </section>
+  <section>
+    <h2>1. Установи Violentmonkey</h2>
+    <p>Это расширение запускает скрипты в Firefox. Подтверди установку в каталоге Mozilla и вернись сюда. Если оно уже есть, переходи к шагу 2.</p>
+    <a class="action" href="https://addons.mozilla.org/ru/firefox/addon/violentmonkey/">Установить Violentmonkey</a>
+  </section>
+  <section>
+    <h2>2. Добавь Мимо</h2>
+    <p>В открывшемся окне Violentmonkey подтверди установку скрипта.</p>
+    <a class="action" href="../mimo.user.js">Установить Мимо</a>
+  </section>
+  <footer>Открой видео на <a href="https://rutube.ru/">Rutube</a> или <a href="https://vkvideo.ru/">VK Видео</a> в Firefox. В приложениях Мимо не работает.
+    <p><a href="https://github.com/vincere-mori/mimo#android">Инструкция на GitHub</a></p>
+  </footer>
+</main>
+<script>
+  if (/Android/.test(navigator.userAgent) && !/Firefox\//.test(navigator.userAgent)) {
+    document.getElementById("launch").hidden = false;
+  }
+</script>
+</html>

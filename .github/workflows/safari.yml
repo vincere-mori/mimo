@@ -1,10 +1,10 @@
-name: Publish Safari script
+name: Publish mobile installer
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [.github/workflows/safari.yml]
+    paths: [.github/workflows/safari.yml, android/index.html]
 
 permissions:
   contents: read
@@ -22,7 +22,8 @@ jobs:
     steps:
       - name: Download and verify the release file
         run: |
-          mkdir site
+          mkdir -p site/android
+          curl -fsSL --retry 3 -o site/android/index.html "https://raw.githubusercontent.com/vincere-mori/mimo/${GITHUB_SHA}/android/index.html"
           curl -fsSL --retry 3 -o site/mimo.user.js https://github.com/vincere-mori/mimo/releases/download/v1.3.0/mimo.user.js
           echo "5e7f325c92d9b843fd0ffd7a9d38aca956358a01839be08e2158584ba0efb342  site/mimo.user.js" | sha256sum -c -
           echo '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=https://github.com/vincere-mori/mimo#iphone"><a href="https://github.com/vincere-mori/mimo#iphone">Мимо для iPhone</a>' > site/index.html
