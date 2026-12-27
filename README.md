@@ -1,9 +1,11 @@
-[![Мимо для Firefox и Safari. QR-код открывает инструкцию для iPhone](mimo.png)](#iphone)
+![Мимо для Firefox и Safari. Слева QR-код скрипта для iPhone, справа установка на Android](mimo.png)
 
 <p align="center">
-  <a href="#iphone"><strong>Safari на iPhone</strong></a>
+  <a href="#iphone"><strong>iPhone</strong></a>
   &nbsp; / &nbsp;
-  <a href="#firefox"><strong>Firefox на ПК и Android</strong></a>
+  <a href="#android"><strong>Android</strong></a>
+  &nbsp; / &nbsp;
+  <a href="#firefox"><strong>Firefox на ПК</strong></a>
 </p>
 
 Мимо пропускает рекламу в плеере Rutube и VK Видео и скрывает баннеры. Если в описании есть таймкоды рекламы, Мимо перемотает ролик до следующей главы. Нажми «Вернуть», если хочешь посмотреть пропущенный фрагмент.
@@ -13,12 +15,11 @@
 <a id="iphone"></a>
 ## Safari на iPhone
 
-Открой эту страницу в Safari. Установка бесплатная, компьютер не понадобится.
-
-1. Установи [Userscripts из App Store](https://apps.apple.com/app/userscripts/id1463298887). Открой приложение и нажми на путь к папке скриптов. Запомни, где она находится.
+1. Установи [Userscripts из App Store](https://apps.apple.com/app/userscripts/id1463298887) и один раз открой приложение.
 2. В Safari нажми значок меню слева от адреса. Выбери **«Управлять расширениями»** и включи **Userscripts**.
-3. [Скачай mimo.user.js](https://github.com/vincere-mori/mimo/releases/download/v1.3.0/mimo.user.js). В приложении «Файлы» открой «Загрузки», зажми файл и выбери **«Переместить»**. Укажи папку из первого шага.
-4. Открой ролик на [Rutube](https://rutube.ru/) или [VK Видео](https://vkvideo.ru/) в Safari. В меню страницы выбери **Userscripts**, разреши доступ к сайту и обнови вкладку. Для второго сайта повтори этот шаг.
+3. [Открой скрипт «Мимо» в Safari](https://vincere-mori.github.io/mimo/mimo.user.js) или отсканируй код для iPhone. Если видишь текст скрипта, всё правильно. В окне сканера нажми на компас, чтобы перейти в Safari.
+4. В меню страницы выбери **Userscripts**, нажми на предложение установить скрипт, прокрути окно вниз и нажми **Install**.
+5. Открой ролик на [Rutube](https://rutube.ru/) или [VK Видео](https://vkvideo.ru/). Разреши Userscripts доступ к сайту и обнови вкладку. Для второго сайта повтори этот шаг.
 
 <p align="center">
   <a href="iphone/app-store.jpg"><img src="iphone/app-store.jpg" width="30%" alt="Userscripts от Justin Wasack в App Store"></a>
@@ -26,7 +27,12 @@
   <a href="iphone/install.jpg"><img src="iphone/install.jpg" width="30%" alt="Окно Install Userscript с названием Мимо для Rutube и VK"></a>
 </p>
 
-**Если открылся текст скрипта**, как на втором снимке, копировать код не нужно. Открой меню Safari >> Userscripts, нажми на предложение установить скрипт, прокрути окно вниз и нажми **Install**. После этого переходи к шагу 4.
+<details>
+<summary>Safari скачал файл вместо открытия страницы</summary>
+
+Открой приложение Userscripts и нажми на путь к папке скриптов. В «Файлах» перемести [mimo.user.js](https://github.com/vincere-mori/mimo/releases/download/v1.3.0/mimo.user.js) из «Загрузок» в эту папку. Переходи к шагу 5.
+
+</details>
 
 <details>
 <summary>Вижу зелёную строку «Tap to re-install»</summary>
@@ -46,13 +52,22 @@
 
 </details>
 
+<a id="android"></a>
+## Firefox на Android
+
+[Открыть установку на Android](https://vincere-mori.github.io/mimo/android/)
+
+1. Открой страницу в [Firefox](https://play.google.com/store/apps/details?id=org.mozilla.firefox). В Chrome на Android расширения не поддерживаются.
+2. Установи [Violentmonkey](https://addons.mozilla.org/ru/firefox/addon/violentmonkey/) из каталога Mozilla и вернись сюда.
+3. [Открой «Мимо»](https://vincere-mori.github.io/mimo/mimo.user.js) в Firefox и подтверди установку в окне Violentmonkey. Если он уже установлен, достаточно этого шага.
+
+На телефоне скрипт пропускает рекламу автоматически. Свои таймкоды можно добавлять в полной версии расширения для Firefox. Достаточно одного варианта установки.
+
 <a id="firefox"></a>
-## Firefox на ПК и Android
+## Firefox на ПК
 
 Ждём публикации в [каталоге Mozilla](https://addons.mozilla.org/ru/firefox/addon/мимо-для-rutube-и-vk-видео/). До этого страница может не открываться.
 
 На ПК можно установить Мимо временно. [Скачай ZIP для Firefox](https://github.com/vincere-mori/mimo/releases/latest/download/mimo-firefox.zip), открой `about:debugging#/runtime/this-firefox`, нажми «Загрузить временное дополнение» и выбери архив целиком. Обнови вкладку с видео. После перезапуска браузера архив нужно загрузить снова.
-
-В Firefox можно добавить свои таймкоды в меню Мимо. Они сохраняются в браузере. В Safari на iPhone пропуск работает автоматически, без ручных отметок.
 
 [Сообщить о проблеме](https://github.com/vincere-mori/mimo/issues/new)
