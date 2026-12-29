@@ -1,54 +1,174 @@
 <!doctype html>
 <html lang="ru">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f3ed">
-<title>Мимо для Android</title>
+<meta name="theme-color" content="#faf9f4">
+<title>Мимо для Rutube и VK Видео</title>
 <style>
-  * {box-sizing:border-box}
-  body {margin:0;background:#f6f3ed;color:#213550;font:17px/1.45 system-ui,sans-serif}
-  main {max-width:500px;margin:auto;padding:clamp(28px,7vh,76px) 24px 40px}
-  header {display:flex;gap:12px;align-items:center;font-size:23px;font-weight:700}
-  svg {width:39px}
-  h1 {font-size:clamp(30px,8vw,38px);letter-spacing:-1px;line-height:1.12;margin:32px 0 14px}
-  p {margin:10px 0 18px}
-  a {color:#285681;text-underline-offset:3px}
-  .action {display:block;background:#315883;color:white;text-align:center;text-decoration:none;padding:14px 8px;border-radius:12px;font-weight:600}
-  .action:active {background:#203f62}
-  section {border-top:1px solid #cdd1d4;padding:20px 0}
-  section:last-of-type {padding-bottom:8px}
-  h2 {font-size:19px;line-height:1.25;margin:0}
-  footer {margin-top:25px;font-size:15px;color:#4f6177}
-  .track {height:6px;background:linear-gradient(to right,#39628a 38%,transparent 38% 60%,#c6ced8 60%);margin:27px 0 24px;border-radius:5px}
-  .track:after {content:"";display:block;position:relative;top:-3px;margin-left:39%;width:20%;height:12px;background:repeating-linear-gradient(120deg,#b86136 0 4px,transparent 4px 8px)}
+* {box-sizing:border-box}
+body {margin:0; background:#faf9f4; color:#1b3434; font:17px/1.5 system-ui,sans-serif}
+main {max-width:808px; margin:auto; padding:28px 28px 50px}
+header img {display:block; width:100%; height:auto}
+nav {display:flex; gap:4px; border-bottom:1px solid #ced5cc; margin:12px 0 26px}
+nav a {flex:1; display:block; text-decoration:none; text-align:center; color:#506362; padding:15px 2px 13px; font-weight:600; border-bottom:4px solid transparent; margin-bottom:-1px}
+nav [aria-current] {border-color:#c14728; color:#913118}
+a {color:#0b635e; text-decoration-thickness:1px; text-underline-offset:3px}
+a:focus-visible,summary:focus-visible,button:focus-visible {outline:3px solid #2678b6; outline-offset:3px; border-radius:4px}
+h1 {font-size:clamp(26px,4.2vw,34px); line-height:1.15; letter-spacing:-.03em; margin:0 0 22px}
+h2,summary {font-size:18px; font-weight:650; margin:0}
+p {margin:5px 0 12px}
+ol {padding:0; list-style:none; margin:0 0 4px; counter-reset:stage}
+li {position:relative; counter-increment:stage; padding:2px 0 28px 50px}
+li:before {content:counter(stage); position:absolute; top:0; left:0; width:32px; height:32px; line-height:32px; text-align:center; font-weight:700; background:#f9dec2; color:#802d18; border-radius:50%}
+li:not(:last-child):after {content:"";position:absolute; top:39px; bottom:7px; left:15px; width:2px; background:#e4dbcd}
+li p,aside p,details p {max-width:61ch; color:#3b5050}
+li p:last-child {margin-bottom:0}
+.start {display:inline-block; background:#123c3c; color:#fffaed; text-decoration:none; font-size:16px; font-weight:650; line-height:22px; padding:13px 21px; border-radius:12px; text-align:center}
+.start:active {background:#0b2929}
+button {font:inherit;font-size:15px;font-weight:650;background:#eee7d9;color:#123c3c;cursor:pointer;padding:12px 16px;border:0;border-radius:10px}
+button:active {background:#ded2c0}
+details ol {margin-top:18px}
+.info {margin-bottom:24px}
+details summary {padding-right:8px}
+@media (hover:hover) {a:hover {text-decoration:underline} .start:hover {background:#215956;text-decoration:none} summary:hover {color:#913118}}
+aside {margin:0 0 25px; padding-left:16px; border-left:4px solid #c14728}
+summary {cursor:pointer; padding:15px 0}
+details {border-top:1px solid #ced5cc; padding:0 2px}
+details[open] {padding-bottom:14px}
+details img {max-width:100%; border-radius:12px}
+.shots {display:flex; gap:12px; flex-wrap:wrap}
+.shots a {flex:1 1 140px; max-width:225px}
+.shots img {width:100%}
+code {font-size:.93em;overflow-wrap:anywhere}
+footer {border-top:1px solid #ced5cc; padding-top:20px; color:#506362;font-size:15px}
+footer a {display:inline-block; margin:4px 20px 4px 0}
+@media(max-width:560px){
+ body {font-size:16px}
+ main {padding:12px 18px 32px}
+ header {margin:0 -6px}
+ nav {margin:6px -4px 22px; gap:0}
+ nav a {font-size:15px; padding:13px 0; white-space:nowrap}
+ h2,summary {font-size:17px}
+ li {padding-left:40px; padding-bottom:23px}
+ li:before {width:28px;height:28px;line-height:28px;font-size:15px}
+ li:not(:last-child):after {top:34px;left:13px}
+ .start {display:block; padding-inline:8px}
+}
 </style>
+</head>
+<body>
 <main>
-  <header><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#355b86"/><path fill="white" d="M6 11h8l8 9-8 9H6l8-9zM18 11h8l8 9-8 9h-8l8-9z"/></svg>Мимо</header>
-  <h1>Firefox на Android</h1>
-  <p>Пропуск рекламы в роликах на Rutube и VK Видео</p>
-  <div class="track"></div>
-  <section id="launch" hidden>
-    <h2>Открой эту страницу в Firefox</h2>
-    <p>В Chrome на Android расширения не работают. Если Firefox ещё нет, <a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox">скачай его из Google Play</a>.</p>
-    <a class="action" href="intent://vincere-mori.github.io/mimo/android/#Intent;scheme=https;package=org.mozilla.firefox;end">Открыть в Firefox</a>
-  </section>
-  <section>
-    <h2>1. Установи Violentmonkey</h2>
-    <p>Это расширение запускает скрипты в Firefox. Подтверди установку в каталоге Mozilla и вернись сюда. Если оно уже есть, переходи к шагу 2.</p>
-    <a class="action" href="https://addons.mozilla.org/ru/firefox/addon/violentmonkey/">Установить Violentmonkey</a>
-  </section>
-  <section>
-    <h2>2. Добавь Мимо</h2>
-    <p>В открывшемся окне Violentmonkey подтверди установку скрипта.</p>
-    <a class="action" href="../mimo.user.js">Установить Мимо</a>
-  </section>
-  <footer>Открой видео на <a href="https://rutube.ru/">Rutube</a> или <a href="https://vkvideo.ru/">VK Видео</a> в Firefox. В приложениях Мимо не работает.
-    <p><a href="https://github.com/vincere-mori/mimo#android">Инструкция на GitHub</a></p>
-  </footer>
+<header><img src="/mimo/mimo.png" width="1280" height="400" alt="Мимо. Пропуск рекламы на Rutube и VK Видео"></header>
+<nav aria-label="Устройство">
+<a href="#iphone">iPhone</a>
+<a href="#android">Android</a>
+<a href="#pc">Firefox на ПК</a>
+</nav>
+<section data-id="iphone">
+<h1>Установка в Safari</h1>
+<ol>
+<li><h2>Включи Userscripts</h2>
+<p>Установи бесплатное приложение и открой его один раз. В Safari нажми меню слева от адреса, выбери «Управлять расширениями» и включи Userscripts.</p>
+<a class="start" href="https://apps.apple.com/app/userscripts/id1463298887" target="_blank" rel="noopener">Userscripts в App Store</a></li>
+<li><h2>Установи Мимо</h2>
+<p>Открой скрипт в Safari. На странице с кодом нажми на меню слева от адреса, выбери Userscripts и подтверди установку кнопкой <b>Install</b>.</p>
+<a class="start" href="/mimo/mimo.user.js">Открыть скрипт в Safari</a></li>
+<li><h2>Разреши доступ к сайту</h2>
+<p>Открой видео на Rutube, разреши Userscripts работать на этом сайте и обнови вкладку. Для VK Видео выдай разрешение отдельно.</p></li>
+</ol>
+<details><summary>Показать шаги на iPhone</summary>
+<div class="shots">
+<a href="/mimo/iphone/app-store.jpg"><img loading="lazy" src="/mimo/iphone/app-store.jpg" alt="Userscripts в App Store"></a>
+<a href="/mimo/iphone/menu.jpg"><img loading="lazy" src="/mimo/iphone/menu.jpg" alt="Меню Safari с кнопкой Userscripts"></a>
+<a href="/mimo/iphone/install.jpg"><img loading="lazy" src="/mimo/iphone/install.jpg" alt="Установка скрипта Мимо"></a>
+</div>
+<p>Зелёная строка <a href="/mimo/iphone/installed.jpg">Tap to re-install</a> означает, что скрипт уже установлен.</p></details>
+<details><summary>Safari скачал файл. Что делать?</summary>
+<p>Нажми на путь к папке скриптов в приложении Userscripts. В «Файлах» перемести <code>mimo.user.js</code> из «Загрузок» в эту папку. Вернись к шагу 3.</p></details>
+</section>
+<section data-id="android">
+<h1>Firefox на Android</h1>
+<p class="info">Mozilla проверяет Мимо. Когда расширение появится в каталоге Firefox, его можно будет установить напрямую.</p>
+<details><summary>Установка через Violentmonkey</summary>
+<p>Этот способ доступен уже сейчас. Violentmonkey запрашивает доступ ко всем сайтам, чтобы запускать пользовательские скрипты. Сам скрипт Мимо работает только на Rutube и сайтах VK.</p>
+<aside id="launch" hidden>
+<h2>Сначала открой эту страницу в Firefox</h2>
+<p>Chrome на Android не поддерживает расширения. Если Firefox ещё нет, <a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox">скачай его из Google Play</a>.</p>
+<a class="start" href="intent://vincere-mori.github.io/mimo/android/#Intent;scheme=https;package=org.mozilla.firefox;end">Открыть в Firefox</a>
+</aside>
+<ol>
+<li><h2>Добавь Violentmonkey в Firefox</h2>
+<p>Это расширение запускает пользовательские скрипты. Подтверди установку в каталоге Mozilla и вернись сюда. Если Violentmonkey уже есть, сразу переходи к шагу 2.</p>
+<a class="start" href="https://addons.mozilla.org/ru/firefox/addon/violentmonkey/" target="_blank" rel="noopener">Установить Violentmonkey</a></li>
+<li><h2>Установи Мимо</h2>
+<p>Нажми кнопку ниже и подтверди установку в окне Violentmonkey. Обнови вкладку с видео.</p>
+<a class="start" href="/mimo/mimo.user.js">Установить Мимо</a></li>
+</ol>
+
+<p>Строка «Script installed» означает, что скрипт установлен. Открой видео в Firefox или обнови вкладку.</p>
+<a href="/mimo/android/installed.png">Посмотреть скриншот установки</a>
+</details>
+</section>
+<section data-id="pc">
+<h1>Установка в Firefox на компьютере</h1>
+<aside><b>Пока Mozilla проверяет расширение, установка временная.</b> После перезапуска Firefox повтори шаги 2 и 3.</aside>
+<ol>
+<li><h2>Скачай Мимо</h2>
+<p>Оставь ZIP как есть. Распаковывать его не нужно.</p>
+<a class="start" href="https://github.com/vincere-mori/mimo/releases/latest/download/mimo-firefox.zip">Скачать ZIP для Firefox</a></li>
+<li><h2>Открой служебную страницу Firefox</h2>
+<p>Вставь этот адрес в новую вкладку и нажми Enter.</p>
+<p><code id="url">about:debugging#/runtime/this-firefox</code></p>
+<button type="button" hidden id="copy" aria-live="polite">Скопировать адрес</button></li>
+<li><h2>Выбери архив</h2>
+<p>Нажми «Загрузить временное дополнение», выбери <code>mimo-firefox.zip</code> и обнови вкладку с видео. В меню Мимо можно добавлять свои таймкоды.</p></li>
+</ol>
+</section>
+<details><summary>Как проверить пропуск?</summary>
+<p>Включи <a href="https://rutube.ru/video/3ed5c5e7936721d6a0743c671004b9f2/" target="_blank" rel="noopener">ролик на Rutube</a> с <b>03:15</b>. По таймкодам из описания Мимо пропустит фрагмент с <b>03:20</b> до <b>04:00</b>. Нажми «Вернуть», чтобы его посмотреть.</p>
+<p>Встроенные интеграции без разметки могут остаться. У отдельной рекламы иногда видны первые кадры до перемотки.</p>
+</details>
+<footer>
+<p>Открывай Rutube и VK Видео в браузере. В приложениях этих сервисов Мимо не работает.</p>
+<a href="https://github.com/vincere-mori/mimo">Мимо на GitHub</a>
+<a href="https://github.com/vincere-mori/mimo/issues/new">Сообщить о проблеме</a>
+</footer>
 </main>
 <script>
-  if (/Android/.test(navigator.userAgent) && !/Firefox\//.test(navigator.userAgent)) {
-    document.getElementById("launch").hidden = false;
+const nav = document.querySelectorAll("nav a");
+const copy = document.getElementById("copy");
+const url = document.getElementById("url");
+copy.hidden = !navigator.clipboard;
+let reset;
+copy.onclick = async () => {
+  clearTimeout(reset);
+  try {
+    await navigator.clipboard.writeText(url.textContent);
+    copy.textContent = "Адрес скопирован";
+  } catch {
+    window.getSelection().selectAllChildren(url);
+    copy.textContent = "Адрес выделен. Нажми Ctrl+C";
   }
+  reset = setTimeout(() => copy.textContent = "Скопировать адрес", 3000);
+};
+const sections = document.querySelectorAll("section");
+const android = /Android/i.test(navigator.userAgent);
+const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+const preferred = location.pathname.includes("/android/") || android ? "android" : iphone ? "iphone" : "pc";
+document.getElementById("launch").hidden = !android || /Firefox\//.test(navigator.userAgent);
+function selectDevice() {
+  const hash = location.hash.slice(1);
+  const id = [...sections].some(s => s.dataset.id === hash) ? hash : preferred;
+  for (const section of sections) section.hidden = section.dataset.id !== id;
+  for (const link of nav) {
+    if (link.hash === "#" + id) link.setAttribute("aria-current","page");
+    else link.removeAttribute("aria-current");
+  }
+  document.title = "Мимо | " + document.querySelector("section:not([hidden]) h1").textContent;
+}
+selectDevice();
+window.addEventListener("hashchange",selectDevice);
 </script>
+</body>
 </html>

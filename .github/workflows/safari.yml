@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [.github/workflows/safari.yml, android/index.html]
+    paths: [.github/workflows/safari.yml, android/**, iphone/**, mimo.png]
 
 permissions:
   contents: read
@@ -18,15 +18,17 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: https://vincere-mori.github.io/mimo/mimo.user.js
+      url: https://vincere-mori.github.io/mimo/
     steps:
       - name: Download and verify the release file
         run: |
-          mkdir -p site/android
-          curl -fsSL --retry 3 -o site/android/index.html "https://raw.githubusercontent.com/vincere-mori/mimo/${GITHUB_SHA}/android/index.html"
+          mkdir -p site/android site/iphone
+          for file in android/index.html android/installed.png iphone/{app-store,menu,install,installed}.jpg mimo.png; do
+            curl -fsSL --retry 3 -o "site/$file" "https://raw.githubusercontent.com/vincere-mori/mimo/${GITHUB_SHA}/$file"
+          done
+          cp site/android/index.html site/index.html
           curl -fsSL --retry 3 -o site/mimo.user.js https://github.com/vincere-mori/mimo/releases/download/v1.3.0/mimo.user.js
           echo "5e7f325c92d9b843fd0ffd7a9d38aca956358a01839be08e2158584ba0efb342  site/mimo.user.js" | sha256sum -c -
-          echo '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=https://github.com/vincere-mori/mimo#iphone"><a href="https://github.com/vincere-mori/mimo#iphone">Мимо для iPhone</a>' > site/index.html
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site
