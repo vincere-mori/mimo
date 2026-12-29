@@ -1,4 +1,4 @@
-name: Publish mobile installer
+name: Publish installer
 
 on:
   workflow_dispatch:
@@ -20,7 +20,7 @@ jobs:
       name: github-pages
       url: https://vincere-mori.github.io/mimo/
     steps:
-      - name: Download and verify the release file
+      - name: Download and verify release files
         run: |
           mkdir -p site/android site/iphone
           for file in android/index.html android/installed.png iphone/{app-store,menu,install,installed}.jpg mimo.png; do
@@ -29,6 +29,8 @@ jobs:
           cp site/android/index.html site/index.html
           curl -fsSL --retry 3 -o site/mimo.user.js https://github.com/vincere-mori/mimo/releases/download/v1.4.0/mimo.user.js
           echo "7c7b6e4e10ddf54702856d6e56cd28c068cf61a5dfc05300e89a7217898cdabe  site/mimo.user.js" | sha256sum -c -
+          curl -fsSL --retry 3 -o site/mimo-firefox.xpi https://github.com/vincere-mori/mimo/releases/download/v1.4.0/mimo-firefox.xpi
+          echo "0cdadaca00332b9dc4c9546fcc0373f0e960452aeb6e173f1d6107ed69e55050  site/mimo-firefox.xpi" | sha256sum -c -
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site

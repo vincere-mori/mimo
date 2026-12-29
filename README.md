@@ -16,26 +16,31 @@
 
 Расширение блокирует запросы видеорекламы. Если плеер всё же загрузил отдельный рекламный ролик, Мимо скрывает его, выключает звук и пытается пропустить.
 
-**[Скачать Мимо 1.4.0 для ПК (ZIP)](https://github.com/vincere-mori/mimo/releases/latest/download/mimo.zip)**
-
 <a id="firefox"></a>
-<details>
-<summary><strong>Как установить в Chrome, Яндекс Браузере или Firefox</strong></summary>
 
-**Chrome и Яндекс Браузер**
+**[Добавить в Firefox](https://vincere-mori.github.io/mimo/mimo-firefox.xpi)**
+
+Открой ссылку в Firefox и подтверди установку. Мимо останется после перезапуска. Если раньше ставил временную версию, сначала перезапусти браузер.
+
+<details>
+<summary>Firefox скачал файл вместо установки</summary>
+
+Открой «Дополнения и темы», нажми на шестерёнку и выбери «Установить дополнение из файла…». Укажи скачанный `mimo-firefox.xpi`.
+
+</details>
+
+**[Скачать для Chrome и Яндекс Браузера (ZIP)](https://github.com/vincere-mori/mimo/releases/latest/download/mimo.zip)**
+
+<details>
+<summary>Как установить из папки</summary>
 
 1. Распакуй ZIP в папку, которую не будешь удалять.
 2. Открой `chrome://extensions` в Chrome или `browser://extensions` в Яндекс Браузере.
 3. Включи «Режим разработчика», нажми «Загрузить распакованное расширение» и выбери папку с `manifest.json`.
 
-**Firefox**
-
-1. Открой `about:debugging#/runtime/this-firefox`.
-2. Нажми «Загрузить временное дополнение» и выбери ZIP без распаковки. После перезапуска Firefox повтори оба шага.
+</details>
 
 После установки обнови вкладку с видео. В меню Мимо можно добавить свои таймкоды.
-
-</details>
 
 ### На телефоне
 
@@ -81,7 +86,7 @@ Violentmonkey запрашивает доступ ко всем сайтам, ч
 <summary><strong>Как обновить Мимо</strong></summary>
 
 - **Chrome и Яндекс Браузер.** Распакуй новый ZIP в прежнюю папку с заменой файлов. На странице расширений нажми кнопку перезагрузки на карточке Мимо.
-- **Firefox на ПК.** Перезапусти браузер и загрузи новый ZIP как временное дополнение.
+- **Firefox на ПК.** [Открой новый XPI в Firefox](https://vincere-mori.github.io/mimo/mimo-firefox.xpi) и подтверди обновление.
 - **iPhone.** [Открой скрипт в Safari](https://vincere-mori.github.io/mimo/mimo.user.js), выбери Userscripts в меню страницы и нажми **Tap to re-install**. Подтверди установку.
 - **Android.** [Открой скрипт в Firefox](https://vincere-mori.github.io/mimo/mimo.user.js) и подтверди обновление в Violentmonkey.
 
