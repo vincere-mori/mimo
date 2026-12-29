@@ -6,13 +6,25 @@
   <a href="https://vincere-mori.github.io/mimo/#pc"><img width="31%" src="pc.png" alt="Установить в Chrome, Яндекс Браузере или Firefox на ПК"></a>
 </p>
 
-Мимо перематывает рекламные ролики в плеере и скрывает баннеры. Если автор отметил интеграцию в описании, Мимо пропустит её до следующей главы. Нажми **«Вернуть»**, если хочешь посмотреть этот фрагмент.
+**[Скачать Мимо 1.4.0 для компьютера](https://github.com/vincere-mori/mimo/releases/latest/download/mimo.zip)** / [Открыть инструкцию для своего браузера](https://vincere-mori.github.io/mimo/)
+
+На компьютере Мимо блокирует запросы видеорекламы на Rutube и VK Видео. Если плеер всё же загрузил отдельную рекламу, Мимо скрывает её, выключает звук и пытается пропустить ролик.
+
+На телефоне работает скрипт без сетевой блокировки. Обе версии скрывают баннеры и пропускают интеграции по таймкодам из описания. Нажми **«Вернуть»**, если хочешь посмотреть пропущенный фрагмент.
 
 Открывай видео в браузере. В приложениях Rutube и VK Видео Мимо не работает.
 
-На компьютере [скачай один ZIP](https://github.com/vincere-mori/mimo/releases/latest/download/mimo-firefox.zip) для Chrome, Яндекс Браузера и Firefox. На [странице установки](https://vincere-mori.github.io/mimo/#pc) можно скопировать адрес для своего браузера.
+<details>
+<summary><strong>Как обновить Мимо</strong></summary>
 
-Mozilla пока проверяет расширение. На Android можно дождаться публикации или поставить скрипт через Violentmonkey. Для Safari на iPhone нужен Userscripts.
+- **Chrome и Яндекс Браузер.** Распакуй новый ZIP поверх файлов в прежней папке. На [странице установки](https://vincere-mori.github.io/mimo/#pc) скопируй адрес для своего браузера, открой его и нажми кнопку перезагрузки на карточке Мимо.
+- **Firefox на ПК.** Перезапусти браузер и загрузи новый ZIP как временное дополнение.
+- **iPhone.** [Открой скрипт в Safari](https://vincere-mori.github.io/mimo/mimo.user.js), выбери Userscripts в меню страницы и нажми **Tap to re-install**. Подтверди установку.
+- **Android.** [Открой скрипт в Firefox](https://vincere-mori.github.io/mimo/mimo.user.js) и подтверди обновление в Violentmonkey.
+
+Обнови вкладку с видео
+
+</details>
 
 ### Установка по QR-коду
 
@@ -42,7 +54,7 @@ Mozilla пока проверяет расширение. На Android можн�
 <details>
 <summary><strong>Android</strong> / Установка через Violentmonkey</summary>
 
-Для прямой установки в Firefox дождись публикации в каталоге Mozilla. Если хочешь попробовать сейчас, понадобится Violentmonkey. Он запрашивает доступ ко всем сайтам, чтобы запускать пользовательские скрипты. Сам скрипт Мимо запускается только на Rutube и сайтах VK.
+Для установки скрипта в Firefox понадобится Violentmonkey. Он запрашивает доступ ко всем сайтам, чтобы запускать пользовательские скрипты. Сам скрипт Мимо запускается только на Rutube и сайтах VK.
 
 1. [Открой установку](https://vincere-mori.github.io/mimo/android/) в [Firefox](https://play.google.com/store/apps/details?id=org.mozilla.firefox). Если код открылся в Chrome, нажми «Открыть в Firefox».
 2. Добавь [Violentmonkey](https://addons.mozilla.org/ru/firefox/addon/violentmonkey/) в Firefox и вернись сюда.
@@ -53,10 +65,10 @@ Mozilla пока проверяет расширение. На Android можн�
 <details>
 <summary><strong>Chrome и Яндекс Браузер на ПК</strong> / Установка из папки</summary>
 
-1. [Скачай ZIP](https://github.com/vincere-mori/mimo/releases/latest/download/mimo-firefox.zip) и распакуй его в папку, которую не будешь удалять.
+1. [Скачай ZIP](https://github.com/vincere-mori/mimo/releases/latest/download/mimo.zip) и распакуй его в папку, которую не будешь удалять.
 2. Вставь в адресную строку `chrome://extensions` в Chrome или `browser://extensions` в Яндекс Браузере.
 3. Включи «Режим разработчика», нажми «Загрузить распакованное расширение» и выбери папку с `manifest.json`.
-4. Обнови вкладку с видео. Для обновления Мимо замени файлы в этой папке и перезагрузи расширение.
+4. Обнови вкладку с видео.
 
 </details>
 
@@ -64,7 +76,7 @@ Mozilla пока проверяет расширение. На Android можн�
 <details>
 <summary><strong>Firefox на ПК</strong> / Временная установка</summary>
 
-1. [Скачай ZIP](https://github.com/vincere-mori/mimo/releases/latest/download/mimo-firefox.zip). Распаковывать его не нужно.
+1. [Скачай ZIP](https://github.com/vincere-mori/mimo/releases/latest/download/mimo.zip). Распаковывать его не нужно.
 2. Вставь `about:debugging#/runtime/this-firefox` в адресную строку Firefox.
 3. Нажми «Загрузить временное дополнение», выбери архив и обнови вкладку с видео.
 

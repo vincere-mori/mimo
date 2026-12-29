@@ -27,8 +27,8 @@ jobs:
             curl -fsSL --retry 3 -o "site/$file" "https://raw.githubusercontent.com/vincere-mori/mimo/${GITHUB_SHA}/$file"
           done
           cp site/android/index.html site/index.html
-          curl -fsSL --retry 3 -o site/mimo.user.js https://github.com/vincere-mori/mimo/releases/download/v1.3.0/mimo.user.js
-          echo "5e7f325c92d9b843fd0ffd7a9d38aca956358a01839be08e2158584ba0efb342  site/mimo.user.js" | sha256sum -c -
+          curl -fsSL --retry 3 -o site/mimo.user.js https://github.com/vincere-mori/mimo/releases/download/v1.4.0/mimo.user.js
+          echo "7c7b6e4e10ddf54702856d6e56cd28c068cf61a5dfc05300e89a7217898cdabe  site/mimo.user.js" | sha256sum -c -
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site

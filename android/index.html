@@ -28,6 +28,10 @@ li p:last-child {margin-bottom:0}
 .start:active {background:#0b2929}
 button {font:inherit;font-size:15px;font-weight:650;background:#eee7d9;color:#123c3c;cursor:pointer;padding:12px 16px;border:0;border-radius:10px}
 button:active {background:#ded2c0}
+#copy {display:inline-flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;max-width:100%;text-align:left}
+#copy code {min-width:0;font-weight:500;user-select:all}
+#copy span {color:#0b635e}
+#share {margin:6px 0 0}
 .browser {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px;font-weight:600}
 .browser select {font:inherit;color:inherit;background:#fffdf7;border:1px solid #809492;border-radius:10px;padding:10px;max-width:100%}
 .browser select:focus-visible {outline:3px solid #2678b6;outline-offset:3px}
@@ -74,7 +78,7 @@ footer a {display:inline-block; margin:4px 20px 4px 0}
 <li><h2>Включи Userscripts</h2>
 <p>Установи бесплатное приложение и открой его один раз. В Safari нажми меню слева от адреса, выбери «Управлять расширениями» и включи Userscripts.</p>
 <a class="start" href="https://apps.apple.com/app/userscripts/id1463298887" target="_blank" rel="noopener">Userscripts в App Store</a></li>
-<li><h2>Установи Мимо</h2>
+<li><h2>Установи Мимо 1.4.0</h2>
 <p>Открой скрипт в Safari. На странице с кодом нажми на меню слева от адреса, выбери Userscripts и подтверди установку кнопкой <b>Install</b>.</p>
 <a class="start" href="/mimo/mimo.user.js">Открыть скрипт в Safari</a></li>
 <li><h2>Разреши доступ к сайту</h2>
@@ -86,14 +90,14 @@ footer a {display:inline-block; margin:4px 20px 4px 0}
 <a href="/mimo/iphone/menu.jpg"><img loading="lazy" src="/mimo/iphone/menu.jpg" alt="Меню Safari с кнопкой Userscripts"></a>
 <a href="/mimo/iphone/install.jpg"><img loading="lazy" src="/mimo/iphone/install.jpg" alt="Установка скрипта Мимо"></a>
 </div>
-<p>Зелёная строка <a href="/mimo/iphone/installed.jpg">Tap to re-install</a> означает, что скрипт уже установлен.</p></details>
+<p>Если Мимо уже установлено, нажми <a href="/mimo/iphone/installed.jpg">Tap to re-install</a> и подтверди обновление.</p></details>
 <details><summary>Safari скачал файл. Что делать?</summary>
 <p>Нажми на путь к папке скриптов в приложении Userscripts. В «Файлах» перемести <code>mimo.user.js</code> из «Загрузок» в эту папку. Вернись к шагу 3.</p></details>
 </section>
 <section data-id="android">
 <h1>Firefox на Android</h1>
-<p class="info">Mozilla проверяет Мимо. Когда расширение появится в каталоге Firefox, его можно будет установить напрямую.</p>
-<details><summary>Установка через Violentmonkey</summary>
+<p class="info">На Android Мимо 1.4.0 работает как скрипт в Firefox. Если Violentmonkey уже установлен, переходи к шагу 2.</p>
+<details open><summary>Установка через Violentmonkey</summary>
 <p>Этот способ доступен уже сейчас. Violentmonkey запрашивает доступ ко всем сайтам, чтобы запускать пользовательские скрипты. Сам скрипт Мимо работает только на Rutube и сайтах VK.</p>
 <aside id="launch" hidden>
 <h2>Сначала открой эту страницу в Firefox</h2>
@@ -105,7 +109,7 @@ footer a {display:inline-block; margin:4px 20px 4px 0}
 <p>Это расширение запускает пользовательские скрипты. Подтверди установку в каталоге Mozilla и вернись сюда. Если Violentmonkey уже есть, сразу переходи к шагу 2.</p>
 <a class="start" href="https://addons.mozilla.org/ru/firefox/addon/violentmonkey/" target="_blank" rel="noopener">Установить Violentmonkey</a></li>
 <li><h2>Установи Мимо</h2>
-<p>Нажми кнопку ниже и подтверди установку в окне Violentmonkey. Обнови вкладку с видео.</p>
+<p>Подтверди установку или обновление в окне Violentmonkey. Затем обнови вкладку с видео.</p>
 <a class="start" href="/mimo/mimo.user.js">Установить Мимо</a></li>
 </ol>
 
@@ -122,28 +126,29 @@ footer a {display:inline-block; margin:4px 20px 4px 0}
 <option value="firefox">Firefox</option>
 </select>
 </label>
-<aside data-firefox>Пока Mozilla проверяет расширение, установка временная. После перезапуска Firefox повтори шаги 2 и 3.</aside>
+<aside data-firefox>Установка из ZIP временная. После перезапуска Firefox повтори шаги 2 и 3.</aside>
 <ol>
-<li><h2>Скачай Мимо</h2>
+<li><h2>Скачай Мимо 1.4.0</h2>
 <p data-firefox>Оставь ZIP как есть. Распаковывать его не нужно.</p>
-<p data-chromium>Распакуй архив в отдельную папку и оставь её на компьютере. В названии файла есть Firefox, но архив общий для всех трёх браузеров.</p>
-<a class="start" href="https://github.com/vincere-mori/mimo/releases/latest/download/mimo-firefox.zip">Скачать ZIP</a></li>
+<p data-chromium>Распакуй архив в отдельную папку и оставь её на компьютере.</p>
+<a class="start" href="https://github.com/vincere-mori/mimo/releases/latest/download/mimo.zip">Скачать ZIP</a></li>
 <li><h2>Открой страницу расширений</h2>
-<p>Вставь этот адрес в новую вкладку и нажми Enter.</p>
-<p><code id="url">about:debugging#/runtime/this-firefox</code></p>
-<button type="button" hidden id="copy" aria-live="polite">Скопировать адрес</button></li>
+<p>Нажми на адрес, вставь его в адресную строку новой вкладки и нажми Enter.</p>
+<button type="button" id="copy"><code id="url">about:debugging#/runtime/this-firefox</code><span aria-live="polite">Скопировать</span></button></li>
 <li>
 <div data-firefox><h2>Выбери архив</h2>
-<p>Нажми «Загрузить временное дополнение» и выбери <code>mimo-firefox.zip</code>.</p></div>
+<p>Нажми «Загрузить временное дополнение» и выбери <code>mimo.zip</code>.</p></div>
 <div data-chromium><h2>Выбери папку с расширением</h2>
 <p>Включи «Режим разработчика». Нажми «Загрузить распакованное расширение» и выбери папку, в которой лежит <code>manifest.json</code>.</p></div>
 <p>Обнови вкладку с видео. В меню Мимо можно добавлять свои таймкоды.</p></li>
 </ol>
-<details data-chromium><summary>Как обновить Мимо</summary>
-<p>Скачай новый ZIP, замени файлы в той же папке и перезагрузи Мимо на странице расширений.</p></details>
+<details><summary>Как обновить Мимо</summary>
+<p data-chromium>Скачай новый ZIP, замени файлы в той же папке и перезагрузи Мимо на странице расширений.</p>
+<p data-firefox>Скачай новый ZIP и перезапусти Firefox. Повтори шаги 2 и 3 с новым архивом.</p></details>
 </section>
 <footer>
 <p>Открывай Rutube и VK Видео в браузере. В приложениях этих сервисов Мимо не работает.</p>
+<p><button type="button" id="share" aria-live="polite">Скопировать ссылку на установку</button></p>
 <a href="https://github.com/vincere-mori/mimo">Мимо на GitHub</a>
 <a href="https://github.com/vincere-mori/mimo/issues/new">Сообщить о проблеме</a>
 </footer>
@@ -152,8 +157,9 @@ footer a {display:inline-block; margin:4px 20px 4px 0}
 const nav = document.querySelectorAll("nav a");
 const copy = document.getElementById("copy");
 const url = document.getElementById("url");
-copy.hidden = !navigator.clipboard;
-let reset;
+const status = copy.querySelector("span");
+const share = document.getElementById("share");
+const modifier = /Mac/.test(navigator.platform) ? "Cmd" : "Ctrl";
 const browser = document.getElementById("browser");
 const addresses = {chrome:"chrome://extensions", yandex:"browser://extensions", firefox:"about:debugging#/runtime/this-firefox"};
 function selectBrowser() {
@@ -161,21 +167,32 @@ function selectBrowser() {
   for (const el of document.querySelectorAll("[data-firefox]")) el.hidden = !firefox;
   for (const el of document.querySelectorAll("[data-chromium]")) el.hidden = firefox;
   url.textContent = addresses[browser.value];
-  copy.textContent = "Скопировать адрес";
+  status.textContent = "Скопировать";
 }
 browser.value = /YaBrowser\//.test(navigator.userAgent) ? "yandex" : /Firefox\//.test(navigator.userAgent) ? "firefox" : "chrome";
 browser.onchange = selectBrowser;
 selectBrowser();
 copy.onclick = async () => {
-  clearTimeout(reset);
+  const address = url.textContent;
   try {
-    await navigator.clipboard.writeText(url.textContent);
-    copy.textContent = "Адрес скопирован";
+    await navigator.clipboard.writeText(address);
+    if (address === url.textContent) status.textContent = "Скопировано";
   } catch {
     window.getSelection().selectAllChildren(url);
-    copy.textContent = "Адрес выделен. Нажми Ctrl+C";
+    status.textContent = "Нажми " + modifier + "+C";
   }
-  reset = setTimeout(() => copy.textContent = "Скопировать адрес", 3000);
+};
+let resetShare;
+share.onclick = async () => {
+  const link = "https://vincere-mori.github.io/mimo/";
+  try {
+    await navigator.clipboard.writeText(link);
+    share.textContent = "Ссылка скопирована";
+    clearTimeout(resetShare);
+    resetShare = setTimeout(() => share.textContent = "Скопировать ссылку на установку", 3000);
+  } catch {
+    window.prompt("Скопируй ссылку на установку", link);
+  }
 };
 const sections = document.querySelectorAll("section");
 const android = /Android/i.test(navigator.userAgent);
