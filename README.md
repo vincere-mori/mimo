@@ -6,7 +6,28 @@
   <a href="https://vincere-mori.github.io/mimo/#pc"><img width="31%" src="pc.png" alt="Установить в Chrome, Яндекс Браузере или Firefox на ПК"></a>
 </p>
 
-**[Скачать Мимо 1.4.0 для компьютера](https://github.com/vincere-mori/mimo/releases/latest/download/mimo.zip)** / [Открыть инструкцию для своего браузера](https://vincere-mori.github.io/mimo/)
+**[Скачать Мимо 1.4.0 для ПК (ZIP)](https://github.com/vincere-mori/mimo/releases/latest/download/mimo.zip)** / [Открыть инструкцию для своего браузера](https://vincere-mori.github.io/mimo/)
+
+<a id="firefox"></a>
+<details>
+<summary><strong>Установка на ПК</strong> / Chrome, Яндекс Браузер и Firefox</summary>
+
+Для всех трёх браузеров нужен один и тот же архив `mimo.zip`
+
+**Chrome и Яндекс Браузер**
+
+1. Распакуй ZIP в папку, которую не будешь удалять.
+2. Открой `chrome://extensions` в Chrome или `browser://extensions` в Яндекс Браузере.
+3. Включи «Режим разработчика», нажми «Загрузить распакованное расширение» и выбери папку с `manifest.json`.
+
+**Firefox**
+
+1. Открой `about:debugging#/runtime/this-firefox`.
+2. Нажми «Загрузить временное дополнение» и выбери ZIP без распаковки. После перезапуска Firefox повтори оба шага.
+
+**После установки** обнови вкладку с видео. В меню Мимо можно добавить свои таймкоды.
+
+</details>
 
 На компьютере Мимо блокирует запросы видеорекламы на Rutube и VK Видео. Если плеер всё же загрузил отдельную рекламу, Мимо скрывает её, выключает звук и пытается пропустить ролик.
 
@@ -59,28 +80,6 @@
 1. [Открой установку](https://vincere-mori.github.io/mimo/android/) в [Firefox](https://play.google.com/store/apps/details?id=org.mozilla.firefox). Если код открылся в Chrome, нажми «Открыть в Firefox».
 2. Добавь [Violentmonkey](https://addons.mozilla.org/ru/firefox/addon/violentmonkey/) в Firefox и вернись сюда.
 3. [Установи Мимо](https://vincere-mori.github.io/mimo/mimo.user.js). После [подтверждения установки](android/installed.png) обнови вкладку с видео.
-
-</details>
-
-<details>
-<summary><strong>Chrome и Яндекс Браузер на ПК</strong> / Установка из папки</summary>
-
-1. [Скачай ZIP](https://github.com/vincere-mori/mimo/releases/latest/download/mimo.zip) и распакуй его в папку, которую не будешь удалять.
-2. Вставь в адресную строку `chrome://extensions` в Chrome или `browser://extensions` в Яндекс Браузере.
-3. Включи «Режим разработчика», нажми «Загрузить распакованное расширение» и выбери папку с `manifest.json`.
-4. Обнови вкладку с видео.
-
-</details>
-
-<a id="firefox"></a>
-<details>
-<summary><strong>Firefox на ПК</strong> / Временная установка</summary>
-
-1. [Скачай ZIP](https://github.com/vincere-mori/mimo/releases/latest/download/mimo.zip). Распаковывать его не нужно.
-2. Вставь `about:debugging#/runtime/this-firefox` в адресную строку Firefox.
-3. Нажми «Загрузить временное дополнение», выбери архив и обнови вкладку с видео.
-
-После перезапуска Firefox повтори шаги 2 и 3. В меню Мимо можно добавлять свои таймкоды.
 
 </details>
 
