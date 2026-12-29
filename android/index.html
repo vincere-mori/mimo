@@ -96,26 +96,28 @@ footer a {display:inline-block; margin:4px 20px 4px 0}
 </section>
 <section data-id="android">
 <h1>Firefox на Android</h1>
-<p class="info">На Android Мимо 1.4.0 работает как скрипт в Firefox. Если Violentmonkey уже установлен, переходи к шагу 2.</p>
-<details open><summary>Установка через Violentmonkey</summary>
-<p>Этот способ доступен уже сейчас. Violentmonkey запрашивает доступ ко всем сайтам, чтобы запускать пользовательские скрипты. Сам скрипт Мимо работает только на Rutube и сайтах VK.</p>
+<p class="info">Нужен <a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox">Firefox для Android</a> версии 142 или новее. Если раньше ставил Мимо как скрипт, отключи его перед установкой.</p>
 <aside id="launch" hidden>
-<h2>Сначала открой эту страницу в Firefox</h2>
-<p>Chrome на Android не поддерживает расширения. Если Firefox ещё нет, <a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox">скачай его из Google Play</a>.</p>
+<p>Установка проходит в Firefox. Чтобы не потерять инструкцию, открой её там же.</p>
 <a class="start" href="intent://vincere-mori.github.io/mimo/android/#Intent;scheme=https;package=org.mozilla.firefox;end">Открыть в Firefox</a>
 </aside>
 <ol>
-<li><h2>Добавь Violentmonkey в Firefox</h2>
-<p>Это расширение запускает пользовательские скрипты. Подтверди установку в каталоге Mozilla и вернись сюда. Если Violentmonkey уже есть, сразу переходи к шагу 2.</p>
-<a class="start" href="https://addons.mozilla.org/ru/firefox/addon/violentmonkey/" target="_blank" rel="noopener">Установить Violentmonkey</a></li>
-<li><h2>Установи Мимо</h2>
-<p>Подтверди установку или обновление в окне Violentmonkey. Затем обнови вкладку с видео.</p>
-<a class="start" href="/mimo/mimo.user.js">Установить Мимо</a></li>
+<li><h2>Скачай расширение</h2>
+<p>Оставь <code>mimo-firefox.xpi</code> в «Загрузках». Установка начнётся на третьем шаге.</p>
+<a class="start" href="https://github.com/vincere-mori/mimo/releases/download/v1.4.0/mimo-firefox.xpi">Скачать Мимо 1.4.0 (XPI)</a></li>
+<li><h2>Открой скрытый пункт меню</h2>
+<p>В меню Firefox выбери «Настройки», затем «О Firefox». Быстро нажми <strong>5 раз на логотип Firefox</strong> вверху экрана.</p>
+<a href="/mimo/android/about.png">Где нажимать</a></li>
+<li><h2>Установи Мимо из файла</h2>
+<p>Вернись в настройки. В разделе «Дополнительно» нажми <strong>«Установить расширение из файла»</strong>. Выбери <code>mimo-firefox.xpi</code> в «Недавних» или «Загрузках» и нажми «Добавить».</p>
+<a href="/mimo/android/settings.png">Где найти пункт в настройках</a></li>
 </ol>
-
-<p>Строка «Script installed» означает, что скрипт установлен. Открой видео в Firefox или обнови вкладку.</p>
-<a href="/mimo/android/installed.png">Посмотреть скриншот установки</a>
-</details>
+<p>Обнови вкладку с видео. После перезапуска Firefox расширение останется включённым.</p>
+<details><summary>Как проверить установку</summary>
+<p>В настройках Firefox открой «Расширения» и выбери «Мимо для Rutube и VK». Переключатель должен быть включён.</p>
+<a href="/mimo/android/installed.png">Посмотреть скриншот</a></details>
+<details><summary>Как обновить Мимо</summary>
+<p>Скачай новый XPI и повтори шаг 3. Если пункт установки из файла исчез, повтори шаг 2.</p></details>
 </section>
 <section data-id="pc">
 <h1>Установка на компьютере</h1>
@@ -187,7 +189,7 @@ copy.onclick = async () => {
 };
 let resetShare;
 share.onclick = async () => {
-  const link = "https://vincere-mori.github.io/mimo/";
+  const link = "https://vincere-mori.github.io/mimo/" + (document.querySelector('section[data-id="android"]').hidden ? "" : "android/#android");
   try {
     await navigator.clipboard.writeText(link);
     share.textContent = "Ссылка скопирована";

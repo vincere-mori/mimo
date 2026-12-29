@@ -44,9 +44,9 @@
 
 ### На телефоне
 
-Мобильный скрипт пропускает рекламу без сетевой блокировки. Для Safari на iPhone нужен Userscripts, для Firefox на Android нужен Violentmonkey.
+На Android установи расширение в Firefox. На iPhone открой скрипт в Safari через Userscripts.
 
-<p align="center"><img src="phones.png" width="408" alt="Слева скрипт для Safari на iPhone, справа установка для Firefox на Android"></p>
+<p align="center"><img src="phones.png" width="448" alt="Слева QR-код скрипта для iPhone, справа инструкция и скачивание XPI для Firefox на Android"></p>
 
 <a id="iphone"></a>
 <details>
@@ -72,11 +72,18 @@
 <details>
 <summary><strong>Android</strong> / Firefox</summary>
 
-Violentmonkey запрашивает доступ ко всем сайтам, чтобы запускать пользовательские скрипты. Сам скрипт Мимо запускается только на Rutube и сайтах VK.
+Нужен [Firefox для Android](https://play.google.com/store/apps/details?id=org.mozilla.firefox) версии 142 или новее. Если раньше ставил Мимо как скрипт, отключи его, чтобы две копии не работали одновременно.
 
-1. [Открой установку](https://vincere-mori.github.io/mimo/android/) в [Firefox](https://play.google.com/store/apps/details?id=org.mozilla.firefox). Если код открылся в Chrome, нажми «Открыть в Firefox».
-2. Добавь [Violentmonkey](https://addons.mozilla.org/ru/firefox/addon/violentmonkey/) в Firefox и вернись сюда.
-3. [Установи Мимо](https://vincere-mori.github.io/mimo/mimo.user.js). После [подтверждения установки](android/installed.png) обнови вкладку с видео.
+1. [Скачай Мимо для Android (XPI)](https://github.com/vincere-mori/mimo/releases/download/v1.4.0/mimo-firefox.xpi). Оставь файл в «Загрузках».
+2. В Firefox открой **Настройки >> О Firefox** и быстро нажми на логотип Firefox **5 раз**.
+3. Вернись в настройки. В разделе «Дополнительно» нажми **«Установить расширение из файла»**.
+4. Выбери `mimo-firefox.xpi` в «Недавних» или «Загрузках» и нажми **«Добавить»**. Обнови вкладку с видео.
+
+<p align="center">
+  <a href="android/about.png"><img src="android/about.png" width="30%" alt="Нажми пять раз на логотип Firefox"></a>
+  <a href="android/settings.png"><img src="android/settings.png" width="30%" alt="Новый пункт Install extension from file в настройках"></a>
+  <a href="android/installed.png"><img src="android/installed.png" width="30%" alt="Мимо включено после перезапуска Firefox"></a>
+</p>
 
 </details>
 
@@ -88,7 +95,7 @@ Violentmonkey запрашивает доступ ко всем сайтам, ч
 - **Chrome и Яндекс Браузер.** Распакуй новый ZIP в прежнюю папку с заменой файлов. На странице расширений нажми кнопку перезагрузки на карточке Мимо.
 - **Firefox на ПК.** [Открой новый XPI в Firefox](https://vincere-mori.github.io/mimo/mimo-firefox.xpi) и подтверди обновление.
 - **iPhone.** [Открой скрипт в Safari](https://vincere-mori.github.io/mimo/mimo.user.js), выбери Userscripts в меню страницы и нажми **Tap to re-install**. Подтверди установку.
-- **Android.** [Открой скрипт в Firefox](https://vincere-mori.github.io/mimo/mimo.user.js) и подтверди обновление в Violentmonkey.
+- **Android.** [Скачай свежий XPI](https://github.com/vincere-mori/mimo/releases/latest/download/mimo-firefox.xpi) и выбери его в настройках Firefox через «Установить расширение из файла».
 
 После обновления перезагрузи вкладку с видео
 

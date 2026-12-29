@@ -23,7 +23,7 @@ jobs:
       - name: Download and verify release files
         run: |
           mkdir -p site/android site/iphone
-          for file in android/index.html android/installed.png iphone/{app-store,menu,install,installed}.jpg mimo.png; do
+          for file in android/{index.html,about.png,settings.png,installed.png} iphone/{app-store,menu,install,installed}.jpg mimo.png; do
             curl -fsSL --retry 3 -o "site/$file" "https://raw.githubusercontent.com/vincere-mori/mimo/${GITHUB_SHA}/$file"
           done
           cp site/android/index.html site/index.html
