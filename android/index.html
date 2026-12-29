@@ -28,6 +28,9 @@ li p:last-child {margin-bottom:0}
 .start:active {background:#0b2929}
 button {font:inherit;font-size:15px;font-weight:650;background:#eee7d9;color:#123c3c;cursor:pointer;padding:12px 16px;border:0;border-radius:10px}
 button:active {background:#ded2c0}
+.browser {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px;font-weight:600}
+.browser select {font:inherit;color:inherit;background:#fffdf7;border:1px solid #809492;border-radius:10px;padding:10px;max-width:100%}
+.browser select:focus-visible {outline:3px solid #2678b6;outline-offset:3px}
 details ol {margin-top:18px}
 .info {margin-bottom:24px}
 details summary {padding-right:8px}
@@ -63,7 +66,7 @@ footer a {display:inline-block; margin:4px 20px 4px 0}
 <nav aria-label="Устройство">
 <a href="#iphone">iPhone</a>
 <a href="#android">Android</a>
-<a href="#pc">Firefox на ПК</a>
+<a href="#pc">Компьютер</a>
 </nav>
 <section data-id="iphone">
 <h1>Установка в Safari</h1>
@@ -111,19 +114,33 @@ footer a {display:inline-block; margin:4px 20px 4px 0}
 </details>
 </section>
 <section data-id="pc">
-<h1>Установка в Firefox на компьютере</h1>
-<aside><b>Пока Mozilla проверяет расширение, установка временная.</b> После перезапуска Firefox повтори шаги 2 и 3.</aside>
+<h1>Установка на компьютере</h1>
+<label class="browser">Браузер
+<select id="browser">
+<option value="chrome">Google Chrome</option>
+<option value="yandex">Яндекс Браузер</option>
+<option value="firefox">Firefox</option>
+</select>
+</label>
+<aside data-firefox>Пока Mozilla проверяет расширение, установка временная. После перезапуска Firefox повтори шаги 2 и 3.</aside>
 <ol>
 <li><h2>Скачай Мимо</h2>
-<p>Оставь ZIP как есть. Распаковывать его не нужно.</p>
-<a class="start" href="https://github.com/vincere-mori/mimo/releases/latest/download/mimo-firefox.zip">Скачать ZIP для Firefox</a></li>
-<li><h2>Открой служебную страницу Firefox</h2>
+<p data-firefox>Оставь ZIP как есть. Распаковывать его не нужно.</p>
+<p data-chromium>Распакуй архив в отдельную папку и оставь её на компьютере. В названии файла есть Firefox, но архив общий для всех трёх браузеров.</p>
+<a class="start" href="https://github.com/vincere-mori/mimo/releases/latest/download/mimo-firefox.zip">Скачать ZIP</a></li>
+<li><h2>Открой страницу расширений</h2>
 <p>Вставь этот адрес в новую вкладку и нажми Enter.</p>
 <p><code id="url">about:debugging#/runtime/this-firefox</code></p>
 <button type="button" hidden id="copy" aria-live="polite">Скопировать адрес</button></li>
-<li><h2>Выбери архив</h2>
-<p>Нажми «Загрузить временное дополнение», выбери <code>mimo-firefox.zip</code> и обнови вкладку с видео. В меню Мимо можно добавлять свои таймкоды.</p></li>
+<li>
+<div data-firefox><h2>Выбери архив</h2>
+<p>Нажми «Загрузить временное дополнение» и выбери <code>mimo-firefox.zip</code>.</p></div>
+<div data-chromium><h2>Выбери папку с расширением</h2>
+<p>Включи «Режим разработчика». Нажми «Загрузить распакованное расширение» и выбери папку, в которой лежит <code>manifest.json</code>.</p></div>
+<p>Обнови вкладку с видео. В меню Мимо можно добавлять свои таймкоды.</p></li>
 </ol>
+<details data-chromium><summary>Как обновить Мимо</summary>
+<p>Скачай новый ZIP, замени файлы в той же папке и перезагрузи Мимо на странице расширений.</p></details>
 </section>
 <footer>
 <p>Открывай Rutube и VK Видео в браузере. В приложениях этих сервисов Мимо не работает.</p>
@@ -137,6 +154,18 @@ const copy = document.getElementById("copy");
 const url = document.getElementById("url");
 copy.hidden = !navigator.clipboard;
 let reset;
+const browser = document.getElementById("browser");
+const addresses = {chrome:"chrome://extensions", yandex:"browser://extensions", firefox:"about:debugging#/runtime/this-firefox"};
+function selectBrowser() {
+  const firefox = browser.value === "firefox";
+  for (const el of document.querySelectorAll("[data-firefox]")) el.hidden = !firefox;
+  for (const el of document.querySelectorAll("[data-chromium]")) el.hidden = firefox;
+  url.textContent = addresses[browser.value];
+  copy.textContent = "Скопировать адрес";
+}
+browser.value = /YaBrowser\//.test(navigator.userAgent) ? "yandex" : /Firefox\//.test(navigator.userAgent) ? "firefox" : "chrome";
+browser.onchange = selectBrowser;
+selectBrowser();
 copy.onclick = async () => {
   clearTimeout(reset);
   try {

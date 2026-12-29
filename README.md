@@ -3,14 +3,16 @@
 <p align="center">
   <a href="https://vincere-mori.github.io/mimo/#iphone"><img width="31%" src="ios.png" alt="Установить в Safari на iPhone"></a>
   <a href="https://vincere-mori.github.io/mimo/android/"><img width="31%" src="android.png" alt="Установить в Firefox на Android"></a>
-  <a href="https://vincere-mori.github.io/mimo/#pc"><img width="31%" src="pc.png" alt="Установить в Firefox на ПК"></a>
+  <a href="https://vincere-mori.github.io/mimo/#pc"><img width="31%" src="pc.png" alt="Установить в Chrome, Яндекс Браузере или Firefox на ПК"></a>
 </p>
 
 Мимо перематывает рекламные ролики в плеере и скрывает баннеры. Если автор отметил интеграцию в описании, Мимо пропустит её до следующей главы. Нажми **«Вернуть»**, если хочешь посмотреть этот фрагмент.
 
 Открывай видео в браузере. В приложениях Rutube и VK Видео Мимо не работает.
 
-**Mozilla проверяет расширение.** На ПК доступна [временная установка в Firefox](https://vincere-mori.github.io/mimo/#pc). Для Safari на iPhone нужен Userscripts. На Android можно дождаться публикации или поставить скрипт через Violentmonkey.
+На компьютере [скачай один ZIP](https://github.com/vincere-mori/mimo/releases/latest/download/mimo-firefox.zip) для Chrome, Яндекс Браузера и Firefox. На [странице установки](https://vincere-mori.github.io/mimo/#pc) можно скопировать адрес для своего браузера.
+
+Mozilla пока проверяет расширение. На Android можно дождаться публикации или поставить скрипт через Violentmonkey. Для Safari на iPhone нужен Userscripts.
 
 ### Установка по QR-коду
 
@@ -45,6 +47,16 @@
 1. [Открой установку](https://vincere-mori.github.io/mimo/android/) в [Firefox](https://play.google.com/store/apps/details?id=org.mozilla.firefox). Если код открылся в Chrome, нажми «Открыть в Firefox».
 2. Добавь [Violentmonkey](https://addons.mozilla.org/ru/firefox/addon/violentmonkey/) в Firefox и вернись сюда.
 3. [Установи Мимо](https://vincere-mori.github.io/mimo/mimo.user.js). После [подтверждения установки](android/installed.png) обнови вкладку с видео.
+
+</details>
+
+<details>
+<summary><strong>Chrome и Яндекс Браузер на ПК</strong> / Установка из папки</summary>
+
+1. [Скачай ZIP](https://github.com/vincere-mori/mimo/releases/latest/download/mimo-firefox.zip) и распакуй его в папку, которую не будешь удалять.
+2. Вставь в адресную строку `chrome://extensions` в Chrome или `browser://extensions` в Яндекс Браузере.
+3. Включи «Режим разработчика», нажми «Загрузить распакованное расширение» и выбери папку с `manifest.json`.
+4. Обнови вкладку с видео. Для обновления Мимо замени файлы в этой папке и перезагрузи расширение.
 
 </details>
 
