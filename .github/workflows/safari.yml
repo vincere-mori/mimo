@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [.github/workflows/safari.yml, android/**, iphone/**, mimo.png]
+    paths: [.github/workflows/safari.yml, android/**, iphone/**, mimo.png, version.json, updates.json]
 
 permissions:
   contents: read
@@ -23,14 +23,18 @@ jobs:
       - name: Download and verify release files
         run: |
           mkdir -p site/android site/iphone
-          for file in android/{index.html,about.png,settings.png,installed.png} iphone/{app-store,menu,install,installed}.jpg mimo.png; do
+          for file in android/{index.html,about.png,settings.png,installed.png} iphone/{app-store,menu,install,installed}.jpg mimo.png version.json updates.json; do
             curl -fsSL --retry 3 -o "site/$file" "https://raw.githubusercontent.com/vincere-mori/mimo/${GITHUB_SHA}/$file"
           done
           cp site/android/index.html site/index.html
-          curl -fsSL --retry 3 -o site/mimo.user.js https://github.com/vincere-mori/mimo/releases/download/v1.4.0/mimo.user.js
+          version=$(jq -er '.version | select(test("^[0-9]+[.][0-9]+[.][0-9]+$"))' site/version.json)
+          release="https://github.com/vincere-mori/mimo/releases/download/v$version"
+          curl -fsSL --retry 3 -o site/mimo.user.js "$release/mimo.user.js"
           echo "7c7b6e4e10ddf54702856d6e56cd28c068cf61a5dfc05300e89a7217898cdabe  site/mimo.user.js" | sha256sum -c -
-          curl -fsSL --retry 3 -o site/mimo-firefox.xpi https://github.com/vincere-mori/mimo/releases/download/v1.4.0/mimo-firefox.xpi
-          echo "0cdadaca00332b9dc4c9546fcc0373f0e960452aeb6e173f1d6107ed69e55050  site/mimo-firefox.xpi" | sha256sum -c -
+          curl -fsSL --retry 3 -o site/mimo-firefox.xpi "$release/mimo-firefox.xpi"
+          hash=$(jq -er --arg v "$version" '.addons["mimo@vincere-mori.github.io"].updates[] | select(.version == $v) | .update_hash | select(test("^sha256:[0-9a-f]{64}$"))' site/updates.json)
+          echo "${hash#sha256:}  site/mimo-firefox.xpi" | sha256sum -c -
+          test "$(unzip -p site/mimo-firefox.xpi manifest.json | jq -r '.version')" = "$version"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site

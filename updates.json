@@ -1,0 +1,18 @@
+{
+  "addons": {
+    "mimo@vincere-mori.github.io": {
+      "updates": [
+        {
+          "version": "1.5.0",
+          "update_link": "https://vincere-mori.github.io/mimo/mimo-firefox.xpi",
+          "update_hash": "sha256:c3987ce67f75b859f1daa24cb008dad07c4c0cfdd8068f14bbf42021ad0790ca",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "140.0"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

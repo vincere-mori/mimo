@@ -1,6 +1,6 @@
 [![Мимо. Пропуск рекламы на Rutube и VK Видео](mimo.png)](https://vincere-mori.github.io/mimo/)
 
-Мимо скрывает баннеры и пропускает рекламу в плеере Rutube и VK Видео. Расширение также пропускает интеграции по таймкодам из описания.
+Мимо скрывает баннеры и пропускает рекламу в плеере Rutube и VK Видео. Расширение пропускает интеграции по таймкодам из описания и показывает, сколько времени ты сэкономил.
 
 ## Установка
 
@@ -19,9 +19,11 @@
 
 - **Chrome на Android**. [Скопируй новый код](https://vincere-mori.github.io/mimo/android/#android-chrome) и замени URL в закладке Mimo
 - **Chrome на ПК и Яндекс Браузер**. Распакуй [новый ZIP](https://github.com/vincere-mori/mimo/releases/latest/download/mimo.zip) в прежнюю папку и перезагрузи расширение
-- **Firefox**. Повтори установку для [ПК](https://vincere-mori.github.io/mimo/#pc) или [Android](https://vincere-mori.github.io/mimo/android/#android-firefox)
+- **Firefox**. Если ставил XPI 1.4.0, один раз обнови его на [ПК](https://vincere-mori.github.io/mimo/#pc-firefox) или [Android](https://vincere-mori.github.io/mimo/android/#android-firefox). Начиная с версии 1.5.0 Firefox сам проверяет обновления, если они включены в настройках.
 - **Safari на iPhone**. [Открой скрипт](https://vincere-mori.github.io/mimo/mimo.user.js) в Safari, выбери Userscripts и нажми «Tap to re-install»
 
 </details>
+
+Если реклама осталась, открой меню Мимо и нажми «Сообщить о рекламе». Перед открытием черновика на GitHub ты увидишь, какие данные в него попадут.
 
 [Скачать файлы](https://github.com/vincere-mori/mimo/releases/latest) / [Сообщить о проблеме](https://github.com/vincere-mori/mimo/issues/new)
