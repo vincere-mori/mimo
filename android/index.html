@@ -28,15 +28,27 @@ li p:last-child {margin-bottom:0}
 .start:active {background:#0b2929}
 button {font:inherit;font-size:15px;font-weight:650;background:#eee7d9;color:#123c3c;cursor:pointer;padding:12px 16px;border:0;border-radius:10px}
 button:active {background:#ded2c0}
-#copy {display:inline-flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;max-width:100%;text-align:left}
-#copy code {min-width:0;font-weight:500;user-select:all}
-#copy span {color:#0b635e}
+[data-copy] {display:inline-flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;max-width:100%;text-align:left}
+[data-copy] code {min-width:0;font-weight:500;user-select:all}
+[data-copy] span {color:#0b635e}
 #share {margin:6px 0 0}
 .browser {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px;font-weight:600}
 .browser select {font:inherit;color:inherit;background:#fffdf7;border:1px solid #809492;border-radius:10px;padding:10px;max-width:100%}
 .browser select:focus-visible {outline:3px solid #2678b6;outline-offset:3px}
 details ol {margin-top:18px}
-.info {margin-bottom:24px}
+[hidden]{display:none!important}
+.choices {display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.choices a {flex:1 1 auto}
+.choices a + a {color:#123c3c;background:#eee7d9}
+#store-note,.switch {font-size:15px;color:#3b5050;margin:14px 0 20px}
+.download {margin-bottom:24px}
+[data-id="android"] h1 {font-size:clamp(24px,5vw,34px);margin-bottom:16px}
+[data-id="android"] p {max-width:64ch}
+[data-id="android"] code {overflow-wrap:anywhere}
+[data-id="android"] li {padding-bottom:21px}
+[data-id="android"] li p {margin-bottom:8px}
+[data-id="android"] [data-copy] {gap:6px 10px;padding:12px}
+@media(max-width:560px){.choices{display:grid}.choices a{padding-inline:8px}}
 details summary {padding-right:8px}
 @media (hover:hover) {a:hover {text-decoration:underline} .start:hover {background:#215956;text-decoration:none} summary:hover {color:#913118}}
 aside {margin:0 0 25px; padding-left:16px; border-left:4px solid #c14728}
@@ -62,6 +74,7 @@ footer a {display:inline-block; margin:4px 20px 4px 0}
  li:not(:last-child):after {top:34px;left:13px}
  .start {display:block; padding-inline:8px}
 }
+#bookmark-copy {margin-top:4px} #bookmark-help {color:#0b635e;font-size:15px;margin:9px 0 20px} #manual-copy {width:100%;margin-top:12px} .choices a + a:hover {color:#123c3c;background:#e8ddca} @media(max-width:560px){#bookmark-copy{width:100%}}
 </style>
 </head>
 <body>
@@ -95,29 +108,72 @@ footer a {display:inline-block; margin:4px 20px 4px 0}
 <p>Нажми на путь к папке скриптов в приложении Userscripts. В «Файлах» перемести <code>mimo.user.js</code> из «Загрузок» в эту папку. Вернись к шагу 3.</p></details>
 </section>
 <section data-id="android">
-<h1>Firefox на Android</h1>
-<p class="info">Нужен <a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox">Firefox для Android</a> версии 142 или новее. Если раньше ставил Мимо как скрипт, отключи его перед установкой.</p>
-<aside id="launch" hidden>
-<p>Установка проходит в Firefox. Чтобы не потерять инструкцию, открой её там же.</p>
-<a class="start" href="intent://vincere-mori.github.io/mimo/android/#Intent;scheme=https;package=org.mozilla.firefox;end">Открыть в Firefox</a>
-</aside>
+<div id="pick">
+<h1>Мимо на Android</h1>
+<p id="pick-note">Выбери браузер, в котором смотришь видео.</p>
+<div class="choices">
+<a class="start" href="#android-chrome">Chrome</a>
+<a class="start" id="go-ya" href="#android-yandex">Яндекс Браузер</a>
+<a class="start" id="go-ff" href="#android-firefox">Firefox</a>
+</div>
+<p>В Chrome Мимо запускается из закладки. Для Яндекс Браузера и Firefox доступно расширение.</p>
+<p>Если открыл ссылку в мессенджере, выбери в его меню «Открыть в браузере».</p>
+</div>
+<div id="phone-chrome" hidden>
+<h1>Мимо в Chrome на Android</h1>
+<p>Закладка скрывает баннеры и пропускает отдельные рекламные ролики. На каждой новой странице её нужно запускать вручную.</p>
+<button class="start" type="button" id="bookmark-copy">Скопировать код закладки</button>
+<textarea id="manual-copy" aria-label="Код закладки" readonly hidden></textarea>
+<p id="bookmark-help" aria-live="polite"></p>
 <ol>
-<li><h2>Скачай расширение</h2>
-<p>Оставь <code>mimo-firefox.xpi</code> в «Загрузках». Установка начнётся на третьем шаге.</p>
-<a class="start" href="https://github.com/vincere-mori/mimo/releases/download/v1.4.0/mimo-firefox.xpi">Скачать Мимо 1.4.0 (XPI)</a></li>
-<li><h2>Открой скрытый пункт меню</h2>
-<p>В меню Firefox выбери «Настройки», затем «О Firefox». Быстро нажми <strong>5 раз на логотип Firefox</strong> вверху экрана.</p>
-<a href="/mimo/android/about.png">Где нажимать</a></li>
-<li><h2>Установи Мимо из файла</h2>
-<p>Вернись в настройки. В разделе «Дополнительно» нажми <strong>«Установить расширение из файла»</strong>. Выбери <code>mimo-firefox.xpi</code> в «Недавних» или «Загрузках» и нажми «Добавить».</p>
-<a href="/mimo/android/settings.png">Где найти пункт в настройках</a></li>
+<li><h2>Сохрани эту страницу</h2>
+<p>В меню Chrome нажми на звёздочку, затем на уведомление о сохранении закладки. Если оно исчезло, нажми на звёздочку ещё раз. Оставь имя <strong>Mimo</strong>.</p></li>
+<li><h2>Замени адрес закладки</h2>
+<p>В поле URL выдели весь адрес, вставь скопированный код и нажми «Назад».</p></li>
+<li><h2>Запусти на видео</h2>
+<p>Открой ролик в Chrome, набери <strong>Mimo</strong> в адресной строке и нажми на подсказку со звёздочкой. После перезагрузки страницы повтори этот шаг.</p></li>
 </ol>
-<p>Обнови вкладку с видео. После перезапуска Firefox расширение останется включённым.</p>
-<details><summary>Как проверить установку</summary>
-<p>В настройках Firefox открой «Расширения» и выбери «Мимо для Rutube и VK». Переключатель должен быть включён.</p>
-<a href="/mimo/android/installed.png">Посмотреть скриншот</a></details>
-<details><summary>Как обновить Мимо</summary>
-<p>Скачай новый XPI и повтори шаг 3. Если пункт установки из файла исчез, повтори шаг 2.</p></details>
+<details><summary>Что внутри закладки?</summary>
+<p>Закладка работает только на Rutube и VK. Она не блокирует сетевые запросы и не пропускает интеграции по таймкодам.</p>
+<pre id="bookmark-source" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px"></pre>
+</details>
+</div>
+
+<div id="phone-ya" hidden>
+<h1>Яндекс Браузер на Android</h1>
+<a class="start download" href="https://github.com/vincere-mori/mimo/releases/latest/download/mimo.zip">Скачать Мимо для Яндекса</a>
+<ol>
+<li><h2>Распакуй ZIP</h2><p>В «Загрузках» открой <code>mimo.zip</code> и нажми «Извлечь». Оставь папку на телефоне.</p></li>
+<li><h2>Открой расширения</h2>
+<p>Скопируй адрес и вставь его в адресную строку Яндекс Браузера.</p>
+<button type="button" id="ya-copy" data-copy><code>browser://extensions</code><span aria-live="polite">Скопировать</span></button></li>
+<li><h2>Выбери manifest.json</h2><p>Включи «Режим разработчика», нажми «Загрузить распакованное расширение» и выбери <code>manifest.json</code> из распакованной папки. Обнови вкладку с видео.</p></li>
+</ol>
+<details><summary>Если не получается</summary>
+<p>Если кнопки загрузки нет, сверь шаги с <a href="https://www.yandex.ru/support/browser-mobile-android-phone/ru/personal-settings/extensions">инструкцией Яндекса</a>.</p>
+</details>
+</div>
+<div id="phone-ff" hidden>
+<h1>Firefox на Android</h1>
+<div id="amo" hidden>
+<a class="start download" id="amo-link">Добавить в Firefox</a>
+<p>На странице Mozilla нажми «Добавить в Firefox» и подтверди установку.</p>
+</div>
+<div id="xpi">
+<a class="start download" href="https://github.com/vincere-mori/mimo/releases/latest/download/mimo-firefox.xpi">Скачать Мимо для Firefox</a>
+<ol>
+<li><h2>Открой «О Firefox»</h2>
+<p>В настройках Firefox открой «О Firefox» и быстро нажми <strong>5 раз на логотип</strong>. <a href="/mimo/android/about.png">Где нажимать</a></p></li>
+<li><h2>Выбери скачанный файл</h2>
+<p>Вернись в настройки и нажми <a href="/mimo/android/settings.png">«Установить расширение из файла»</a>. Выбери <code>mimo-firefox.xpi</code> и нажми «Добавить».</p></li>
+</ol>
+</div>
+<details><summary>Если не получается</summary>
+<p>Нужен <a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox">Firefox 142 или новее</a>. Если уже ставил Мимо как скрипт, отключи его. В меню Firefox открой «Расширения» и проверь, что <a href="/mimo/android/installed.png">Мимо включено</a>. Обнови вкладку с видео.</p>
+<button type="button" id="manual" hidden>Показать установку из файла</button>
+</details>
+</div>
+<p class="switch" hidden><a href="#android-browsers">Выбрать браузер</a></p>
 </section>
 <section data-id="pc">
 <h1>Установка на компьютере</h1>
@@ -141,7 +197,7 @@ footer a {display:inline-block; margin:4px 20px 4px 0}
 <a class="start" href="https://github.com/vincere-mori/mimo/releases/latest/download/mimo.zip">Скачать ZIP</a></li>
 <li><h2>Открой страницу расширений</h2>
 <p>Нажми на адрес, вставь его в адресную строку новой вкладки и нажми Enter.</p>
-<button type="button" id="copy"><code id="url">chrome://extensions</code><span aria-live="polite">Скопировать</span></button></li>
+<button type="button" id="copy" data-copy><code id="url">chrome://extensions</code><span aria-live="polite">Скопировать</span></button></li>
 <li>
 <h2>Выбери папку с расширением</h2>
 <p>Включи «Режим разработчика». Нажми «Загрузить распакованное расширение» и выбери папку, в которой лежит <code>manifest.json</code>.</p>
@@ -160,9 +216,9 @@ footer a {display:inline-block; margin:4px 20px 4px 0}
 </main>
 <script>
 const nav = document.querySelectorAll("nav a");
-const copy = document.getElementById("copy");
+
 const url = document.getElementById("url");
-const status = copy.querySelector("span");
+
 const share = document.getElementById("share");
 const modifier = /Mac/.test(navigator.platform) ? "Cmd" : "Ctrl";
 const browser = document.getElementById("browser");
@@ -172,24 +228,29 @@ function selectBrowser() {
   for (const el of document.querySelectorAll("[data-firefox]")) el.hidden = !firefox;
   for (const el of document.querySelectorAll("[data-chromium]")) el.hidden = firefox;
   if (!firefox) url.textContent = addresses[browser.value];
-  status.textContent = "Скопировать";
+  document.querySelector("#copy span").textContent = "Скопировать";
 }
 browser.value = /YaBrowser\//.test(navigator.userAgent) ? "yandex" : /Firefox\//.test(navigator.userAgent) ? "firefox" : "chrome";
 browser.onchange = selectBrowser;
 selectBrowser();
-copy.onclick = async () => {
-  const address = url.textContent;
-  try {
-    await navigator.clipboard.writeText(address);
-    if (address === url.textContent) status.textContent = "Скопировано";
-  } catch {
-    window.getSelection().selectAllChildren(url);
-    status.textContent = "Нажми " + modifier + "+C";
-  }
-};
+
+for (const button of document.querySelectorAll("[data-copy]")) {
+  const code = button.querySelector("code");
+  const label = button.querySelector("span");
+  button.onclick = async () => {
+    const address = code.textContent;
+    try {
+      await navigator.clipboard.writeText(address);
+      if (address === code.textContent) label.textContent = "Скопировано";
+    } catch {
+      window.getSelection().selectAllChildren(code);
+      label.textContent = android ? "Выделено" : "Нажми " + modifier + "+C";
+    }
+  };
+}
 let resetShare;
 share.onclick = async () => {
-  const link = "https://vincere-mori.github.io/mimo/" + (document.querySelector('section[data-id="android"]').hidden ? "" : "android/#android");
+  const link = "https://vincere-mori.github.io/mimo/" + (mobileSection.hidden ? "" : "android/#android");
   try {
     await navigator.clipboard.writeText(link);
     share.textContent = "Ссылка скопирована";
@@ -203,16 +264,141 @@ const sections = document.querySelectorAll("section");
 const android = /Android/i.test(navigator.userAgent);
 const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
 const preferred = location.pathname.includes("/android/") || android ? "android" : iphone ? "iphone" : "pc";
-document.getElementById("launch").hidden = !android || /Firefox\//.test(navigator.userAgent);
+function mimo() {
+  if (location.protocol !== "https:" || !/(^|\.)(rutube\.ru|vkvideo\.ru|vk\.com|vk\.ru)$/.test(location.hostname)) return;
+  const doc = document;
+  if (doc.getElementById("mimo-bookmark")) return;
+  const rt = location.hostname.endsWith("rutube.ru");
+  const banners = rt
+    ? '.raichu-banner.advert-banner,.wdp-a-r-banner,.video-page-ad-premium-banner-module__ad-banner'
+    : '[data-testid="video_ads_banner"],[data-testid="video_ad_banner"],.video_ads_banner,.video_ad_banner';
+  const style = doc.createElement("style");
+  style.id = "mimo-bookmark";
+  style.textContent = ":is(" + banners + "):not(:has(video,form,[role=dialog])){display:none!important}";
+  doc.head.append(style);
+  const ads = rt
+    ? 'video.raichu-adver-tag,#native-advert_container video,.video-player .advert video,.layout-loader video[class*="advert-module__SDKVideo"]'
+    : '.vk-vp-root .ads-container video,.video-player .advert video';
+  const active = new Map();
+  function tick() {
+    const here = rt ? /\/(video|play\/embed)\//.test(location.pathname) :
+      /^(\/video-?\d+_\d+|\/video_ext\.php)/.test(location.pathname) || /^video-?\d+_\d+/.test(new URLSearchParams(location.search).get("z"));
+    style.disabled = !here;
+    const found = new Set();
+    if (here) {
+      const roots = [doc];
+      if (!rt) for (const p of doc.querySelectorAll("vk-video-player")) {
+        const root = p.querySelector(".shadow-root-container")?.shadowRoot || p.shadowRoot;
+        if (root) roots.push(root);
+      }
+      for (const root of roots) for (const v of root.querySelectorAll(ads)) {
+        if (!v.ended && !v.matches('.video,.player-media,[class*="playback-module__videoWrapper"] video')) found.add(v);
+      }
+    }
+    for (const [v, s] of active) {
+      if (found.has(v) && v.currentSrc === s.src) continue;
+      if (v.muted) v.muted = s.muted;
+      if (v.playbackRate === 8) v.playbackRate = s.speed;
+      active.delete(v);
+    }
+    for (const v of found) {
+      if (v.paused || v.seeking || !Number.isFinite(v.duration) || v.duration - v.currentTime < 0.25) continue;
+      if (!active.has(v)) active.set(v, {src:v.currentSrc, speed:v.playbackRate, muted:v.muted});
+      const s = active.get(v);
+      v.muted = true;
+      if (!s.tried) {
+        s.tried = true;
+        try { v.currentTime = v.duration - 0.1; continue; } catch {}
+      }
+      if (v.playbackRate !== 8) v.playbackRate = 8;
+    }
+  }
+  tick();
+  setInterval(tick, 400);
+}
+const copyBookmark = document.getElementById("bookmark-copy");
+const bookmarkHelp = document.getElementById("bookmark-help");
+const source = "(" + mimo.toString() + ")()";
+const bookmarkCode = "javascript:" + encodeURIComponent(source.replace(/\n\s*/g," "));
+document.querySelector("#bookmark-source").textContent = source;
+copyBookmark.onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(bookmarkCode);
+    copyBookmark.textContent = "Скопировано";
+    bookmarkHelp.textContent = "Теперь добавь эту страницу в закладки.";
+  } catch {
+    const area = document.getElementById("manual-copy");
+    area.hidden = false;
+    area.value = bookmarkCode;
+    area.focus();
+    area.select();
+    bookmarkHelp.textContent = "Выбери «Копировать» для выделенного кода.";
+  }
+};
+
+const mobileSection = document.querySelector('[data-id="android"]');
+const ua = navigator.userAgent;
+const ya = /YaBrowser\//i.test(ua);
+const ff = /Firefox\/(\d+)/i.exec(ua);
+const chromePhone = /Chrome\//.test(ua) && !/EdgA|OPR\/|SamsungBrowser|; wv\)|HuaweiBrowser|MiuiBrowser|UCBrowser/.test(ua);
+const detected = !android ? "" : ya ? "yandex" : ff ? "firefox" : chromePhone ? "chrome" : "";
+const choose = document.getElementById("pick");
+const destinations = {
+  chrome: document.getElementById("phone-chrome"),
+  yandex: document.getElementById("phone-ya"),
+  firefox: document.getElementById("phone-ff")
+};
+let checkedStore = false;
+document.getElementById("manual").onclick = function () {
+  this.hidden = true;
+  const xpi = document.getElementById("xpi");
+  xpi.hidden = false;
+  xpi.scrollIntoView();
+};
+async function checkStore() {
+  if (checkedStore) return;
+  checkedStore = true;
+  try {
+    const res = await fetch("https://addons.mozilla.org/api/v5/addons/addon/3186973/", {
+      credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(3500)
+    });
+    if (!res.ok) return;
+    const item = await res.json();
+    const version = item.current_version;
+    const support = version?.compatibility?.android;
+    if (item.guid !== "mimo@vincere-mori.github.io" || item.status !== "public" ||
+        version?.file?.status !== "public" || !support || !item.slug) return;
+    if (ff && (Number(ff[1]) < parseInt(support.min) || Number(ff[1]) > parseInt(support.max))) return;
+    document.getElementById("amo-link").href = "https://addons.mozilla.org/ru/android/addon/" + encodeURIComponent(item.slug) + "/";
+    document.getElementById("amo").hidden = false;
+    document.getElementById("xpi").hidden = true;
+    document.getElementById("manual").hidden = false;
+  } catch {
+    // при недоступном каталоге остаётся установка из файла
+  }
+}
+function selectPhone(hash) {
+  const requested = new URLSearchParams(location.search).get("open");
+  const explicit = hash === "android-chrome" ? "chrome" : hash === "android-yandex" ? "yandex" : hash === "android-firefox" ? "firefox" : "";
+  const mode = hash === "android-browsers" ? "" : explicit || detected ||
+    (["yandex", "firefox"].includes(requested) ? requested : "");
+  choose.hidden = !!mode;
+  mobileSection.querySelector(".switch").hidden = !mode;
+  for (const [id, block] of Object.entries(destinations)) block.hidden = id !== mode;
+  if (mode === "firefox" && detected === "firefox") checkStore();
+}
+
 function selectDevice() {
   const hash = location.hash.slice(1);
-  const id = [...sections].some(s => s.dataset.id === hash) ? hash : preferred;
+  const id = /^android-(browsers|yandex|firefox|chrome)$/.test(hash) ? "android" :
+    [...sections].some(s => s.dataset.id === hash) ? hash : preferred;
+  if (id === "android") selectPhone(hash);
   for (const section of sections) section.hidden = section.dataset.id !== id;
   for (const link of nav) {
     if (link.hash === "#" + id) link.setAttribute("aria-current","page");
     else link.removeAttribute("aria-current");
   }
-  document.title = "Мимо | " + document.querySelector("section:not([hidden]) h1").textContent;
+  document.title = !destinations.chrome.hidden && id === "android" ? "Mimo" : "Мимо | " + [...document.querySelectorAll("h1")].find(h => !h.closest("[hidden]")).textContent;
 }
 selectDevice();
 window.addEventListener("hashchange",selectDevice);
