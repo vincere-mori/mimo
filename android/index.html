@@ -37,10 +37,11 @@ button:active {background:#ded2c0}
 .browser select:focus-visible {outline:3px solid #2678b6;outline-offset:3px}
 details ol {margin-top:18px}
 [hidden]{display:none!important}
-.choices {display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-.choices a {flex:1 1 auto}
-.choices a + a {color:#123c3c;background:#eee7d9}
-#store-note,.switch {font-size:15px;color:#3b5050;margin:14px 0 20px}
+.choices {display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;margin:18px 0 24px}
+.choices a {display:grid;place-items:center;padding-inline:6px}
+.choices a:not([aria-current]) {color:#123c3c;background:#eee7d9}
+.choices a[aria-current] {box-shadow:inset 0 -4px #c14728}
+@media(hover:hover){.choices a:not([aria-current]):hover {background:#e8ddca}}
 .download {margin-bottom:24px}
 [data-id="android"] h1 {font-size:clamp(24px,5vw,34px);margin-bottom:16px}
 [data-id="android"] p {max-width:64ch}
@@ -48,7 +49,10 @@ details ol {margin-top:18px}
 [data-id="android"] li {padding-bottom:21px}
 [data-id="android"] li p {margin-bottom:8px}
 [data-id="android"] [data-copy] {gap:6px 10px;padding:12px}
-@media(max-width:560px){.choices{display:grid}.choices a{padding-inline:8px}}
+@media(max-width:560px){
+ .choices {gap:6px;margin:14px 0 20px}
+ .choices .start {display:grid;padding:8px 4px;min-height:46px;font-size:14px;line-height:18px}
+}
 details summary {padding-right:8px}
 @media (hover:hover) {a:hover {text-decoration:underline} .start:hover {background:#215956;text-decoration:none} summary:hover {color:#913118}}
 aside {margin:0 0 25px; padding-left:16px; border-left:4px solid #c14728}
@@ -74,7 +78,7 @@ footer a {display:inline-block; margin:4px 20px 4px 0}
  li:not(:last-child):after {top:34px;left:13px}
  .start {display:block; padding-inline:8px}
 }
-#bookmark-copy {margin-top:4px} #bookmark-help {color:#0b635e;font-size:15px;margin:9px 0 20px} #manual-copy {width:100%;margin-top:12px} .choices a + a:hover {color:#123c3c;background:#e8ddca} @media(max-width:560px){#bookmark-copy{width:100%}}
+#bookmark-copy {margin-top:4px} #bookmark-help {color:#0b635e;font-size:15px;margin:9px 0 20px} #manual-copy {width:100%;margin-top:12px} @media(max-width:560px){#bookmark-copy{width:100%}}
 </style>
 </head>
 <body>
@@ -111,16 +115,17 @@ footer a {display:inline-block; margin:4px 20px 4px 0}
 <div id="pick">
 <h1>Мимо на Android</h1>
 <p id="pick-note">Выбери браузер, в котором смотришь видео.</p>
-<div class="choices">
+<div class="choices" role="group" aria-label="Браузер на Android">
 <a class="start" href="#android-chrome">Chrome</a>
 <a class="start" id="go-ya" href="#android-yandex">Яндекс Браузер</a>
 <a class="start" id="go-ff" href="#android-firefox">Firefox</a>
 </div>
+</div>
+<div id="browser-help">
 <p>В Chrome Мимо запускается из закладки. Для Яндекс Браузера и Firefox доступно расширение.</p>
 <p>Если открыл ссылку в мессенджере, выбери в его меню «Открыть в браузере».</p>
 </div>
 <div id="phone-chrome" hidden>
-<h1>Мимо в Chrome на Android</h1>
 <p>Закладка скрывает баннеры и пропускает отдельные рекламные ролики. На каждой новой странице её нужно запускать вручную.</p>
 <button class="start" type="button" id="bookmark-copy">Скопировать код закладки</button>
 <textarea id="manual-copy" aria-label="Код закладки" readonly hidden></textarea>
@@ -140,7 +145,6 @@ footer a {display:inline-block; margin:4px 20px 4px 0}
 </div>
 
 <div id="phone-ya" hidden>
-<h1>Яндекс Браузер на Android</h1>
 <a class="start download" href="https://github.com/vincere-mori/mimo/releases/latest/download/mimo.zip">Скачать Мимо для Яндекса</a>
 <ol>
 <li><h2>Распакуй ZIP</h2><p>В «Загрузках» открой <code>mimo.zip</code> и нажми «Извлечь». Оставь папку на телефоне.</p></li>
@@ -154,7 +158,6 @@ footer a {display:inline-block; margin:4px 20px 4px 0}
 </details>
 </div>
 <div id="phone-ff" hidden>
-<h1>Firefox на Android</h1>
 <div id="amo" hidden>
 <a class="start download" id="amo-link">Добавить в Firefox</a>
 <p>На странице Mozilla нажми «Добавить в Firefox» и подтверди установку.</p>
@@ -173,7 +176,6 @@ footer a {display:inline-block; margin:4px 20px 4px 0}
 <button type="button" id="manual" hidden>Показать установку из файла</button>
 </details>
 </div>
-<p class="switch" hidden><a href="#android-browsers">Выбрать браузер</a></p>
 </section>
 <section data-id="pc">
 <h1>Установка на компьютере</h1>
@@ -342,7 +344,7 @@ const ya = /YaBrowser\//i.test(ua);
 const ff = /Firefox\/(\d+)/i.exec(ua);
 const chromePhone = /Chrome\//.test(ua) && !/EdgA|OPR\/|SamsungBrowser|; wv\)|HuaweiBrowser|MiuiBrowser|UCBrowser/.test(ua);
 const detected = !android ? "" : ya ? "yandex" : ff ? "firefox" : chromePhone ? "chrome" : "";
-const choose = document.getElementById("pick");
+const phoneLinks = document.querySelectorAll(".choices a");
 const destinations = {
   chrome: document.getElementById("phone-chrome"),
   yandex: document.getElementById("phone-ya"),
@@ -382,8 +384,11 @@ function selectPhone(hash) {
   const explicit = hash === "android-chrome" ? "chrome" : hash === "android-yandex" ? "yandex" : hash === "android-firefox" ? "firefox" : "";
   const mode = hash === "android-browsers" ? "" : explicit || detected ||
     (["yandex", "firefox"].includes(requested) ? requested : "");
-  choose.hidden = !!mode;
-  mobileSection.querySelector(".switch").hidden = !mode;
+  document.getElementById("browser-help").hidden = !!mode;
+  for (const link of phoneLinks) {
+    if (link.hash === "#android-" + mode) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  }
   for (const [id, block] of Object.entries(destinations)) block.hidden = id !== mode;
   if (mode === "firefox" && detected === "firefox") checkStore();
 }
