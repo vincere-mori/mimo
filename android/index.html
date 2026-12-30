@@ -32,9 +32,6 @@ button:active {background:#ded2c0}
 [data-copy] code {min-width:0;font-weight:500;user-select:all}
 [data-copy] span {color:#0b635e}
 #share {margin:6px 0 0}
-.browser {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px;font-weight:600}
-.browser select {font:inherit;color:inherit;background:#fffdf7;border:1px solid #809492;border-radius:10px;padding:10px;max-width:100%}
-.browser select:focus-visible {outline:3px solid #2678b6;outline-offset:3px}
 details ol {margin-top:18px}
 [hidden]{display:none!important}
 .choices {display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;margin:18px 0 24px}
@@ -179,13 +176,11 @@ footer a {display:inline-block; margin:4px 20px 4px 0}
 </section>
 <section data-id="pc">
 <h1>Установка на компьютере</h1>
-<label class="browser">Браузер
-<select id="browser">
-<option value="chrome">Google Chrome</option>
-<option value="yandex">Яндекс Браузер</option>
-<option value="firefox">Firefox</option>
-</select>
-</label>
+<div class="choices" role="group" aria-label="Браузер на компьютере">
+<a class="start" href="#pc-chrome">Chrome</a>
+<a class="start" href="#pc-yandex">Яндекс Браузер</a>
+<a class="start" href="#pc-firefox">Firefox</a>
+</div>
 <div data-firefox>
 <p>Если ставил Мимо как временное дополнение, сначала перезапусти Firefox.</p>
 <a class="start" href="/mimo/mimo-firefox.xpi">Добавить в Firefox</a>
@@ -223,18 +218,21 @@ const url = document.getElementById("url");
 
 const share = document.getElementById("share");
 const modifier = /Mac/.test(navigator.platform) ? "Cmd" : "Ctrl";
-const browser = document.getElementById("browser");
 const addresses = {chrome:"chrome://extensions", yandex:"browser://extensions"};
-function selectBrowser() {
-  const firefox = browser.value === "firefox";
+function highlightBrowser(device, mode) {
+  for (const link of document.querySelectorAll('[data-id="' + device + '"] .choices a')) {
+    if (link.hash === "#" + device + "-" + mode) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  }
+}
+function selectBrowser(mode) {
+  highlightBrowser("pc", mode);
+  const firefox = mode === "firefox";
   for (const el of document.querySelectorAll("[data-firefox]")) el.hidden = !firefox;
   for (const el of document.querySelectorAll("[data-chromium]")) el.hidden = firefox;
-  if (!firefox) url.textContent = addresses[browser.value];
+  if (!firefox) url.textContent = addresses[mode];
   document.querySelector("#copy span").textContent = "Скопировать";
 }
-browser.value = /YaBrowser\//.test(navigator.userAgent) ? "yandex" : /Firefox\//.test(navigator.userAgent) ? "firefox" : "chrome";
-browser.onchange = selectBrowser;
-selectBrowser();
 
 for (const button of document.querySelectorAll("[data-copy]")) {
   const code = button.querySelector("code");
@@ -344,7 +342,7 @@ const ya = /YaBrowser\//i.test(ua);
 const ff = /Firefox\/(\d+)/i.exec(ua);
 const chromePhone = /Chrome\//.test(ua) && !/EdgA|OPR\/|SamsungBrowser|; wv\)|HuaweiBrowser|MiuiBrowser|UCBrowser/.test(ua);
 const detected = !android ? "" : ya ? "yandex" : ff ? "firefox" : chromePhone ? "chrome" : "";
-const phoneLinks = document.querySelectorAll(".choices a");
+let desktopBrowser = ya ? "yandex" : ff ? "firefox" : "chrome";
 const destinations = {
   chrome: document.getElementById("phone-chrome"),
   yandex: document.getElementById("phone-ya"),
@@ -385,18 +383,20 @@ function selectPhone(hash) {
   const mode = hash === "android-browsers" ? "" : explicit || detected ||
     (["yandex", "firefox"].includes(requested) ? requested : "");
   document.getElementById("browser-help").hidden = !!mode;
-  for (const link of phoneLinks) {
-    if (link.hash === "#android-" + mode) link.setAttribute("aria-current", "true");
-    else link.removeAttribute("aria-current");
-  }
+  highlightBrowser("android", mode);
   for (const [id, block] of Object.entries(destinations)) block.hidden = id !== mode;
   if (mode === "firefox" && detected === "firefox") checkStore();
 }
 
 function selectDevice() {
   const hash = location.hash.slice(1);
-  const id = /^android-(browsers|yandex|firefox|chrome)$/.test(hash) ? "android" :
+  const pc = /^pc-(chrome|yandex|firefox)$/.exec(hash);
+  const id = pc ? "pc" : /^android-(browsers|yandex|firefox|chrome)$/.test(hash) ? "android" :
     [...sections].some(s => s.dataset.id === hash) ? hash : preferred;
+  if (id === "pc") {
+    if (pc) desktopBrowser = pc[1];
+    selectBrowser(desktopBrowser);
+  }
   if (id === "android") selectPhone(hash);
   for (const section of sections) section.hidden = section.dataset.id !== id;
   for (const link of nav) {
