@@ -1,4 +1,9 @@
-[![Мимо. Пропуск рекламы на Rutube и VK Видео](mimo.png)](https://vincere-mori.github.io/mimo/)
+<a href="https://vincere-mori.github.io/mimo/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/vincere-mori/mimo/main/mimo.png">
+    <img src="mimo.svg" width="100%" alt="Мимо. Пропуск рекламы на Rutube и VK Видео">
+  </picture>
+</a>
 
 Мимо скрывает баннеры и пропускает рекламу в плеере Rutube и VK Видео. Расширение пропускает интеграции по таймкодам из описания и показывает, сколько времени ты сэкономил.
 

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [.github/workflows/safari.yml, android/**, iphone/**, mimo.png, version.json, updates.json]
+    paths: [.github/workflows/safari.yml, android/**, iphone/**, mimo.png, mimo.svg, version.json, updates.json]
 
 permissions:
   contents: read
@@ -23,7 +23,7 @@ jobs:
       - name: Download and verify release files
         run: |
           mkdir -p site/android site/iphone
-          for file in android/{index.html,about.png,settings.png,installed.png} iphone/{app-store,menu,install,installed}.jpg mimo.png version.json updates.json; do
+          for file in android/{index.html,about.png,settings.png,installed.png} iphone/{app-store,menu,install,installed}.jpg mimo.png mimo.svg version.json updates.json; do
             curl -fsSL --retry 3 -o "site/$file" "https://raw.githubusercontent.com/vincere-mori/mimo/${GITHUB_SHA}/$file"
           done
           cp site/android/index.html site/index.html

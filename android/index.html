@@ -80,7 +80,12 @@ footer a {display:inline-block; margin:4px 20px 4px 0}
 </head>
 <body>
 <main>
-<header><img src="/mimo/mimo.png" width="1280" height="400" alt="Мимо. Пропуск рекламы на Rutube и VK Видео"></header>
+<header>
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" srcset="/mimo/mimo.svg" width="620" height="248">
+    <img src="/mimo/mimo.png" width="1280" height="400" alt="Мимо. Пропуск рекламы на Rutube и VK Видео">
+  </picture>
+</header>
 <nav aria-label="Устройство">
 <a href="#iphone">iPhone</a>
 <a href="#android">Android</a>
